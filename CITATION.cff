@@ -19,8 +19,8 @@ keywords:
   - sheaf-descent
   - number-theory
 abstract: >-
-  A library of 91 standalone Lean 4 (v4.32.1, Mathlib) formalizations (232,480 lines,
-  10,715 named theorems/lemmas, 23,980 kernel theorems) spanning
+  A library of 95 standalone Lean 4 (v4.32.1, Mathlib) formalizations (239,604 lines,
+  11,032 named theorems/lemmas, 24,718 kernel theorems) spanning
   mechanistic interpretability, model editing and safety, IEEE-754 floating-point
   verification, optimization and learning theory, automata and observability,
   discrete Hodge theory and optimal transport, finite Cech descent and combinatorial

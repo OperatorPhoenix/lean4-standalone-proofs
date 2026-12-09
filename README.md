@@ -39,7 +39,7 @@ All jokes aside, the serious stuff is below:
 - **Verified:** `0 sorry`, `0` warnings (`-DwarningAsError=true`), standard axioms only (`Classical.choice`, `Quot.sound`, `propext`).
 - **Readable:** every `.lean` file pairs with a short plain-English guide (`<Name>.md`).
 
-> **Start here:** [Foundations](FOUNDATIONS.md) (10-min overview) · [Connections](CONNECTIONS.md) (shared mechanisms) · [Full Theorem Index](docs/THEOREM_INDEX.md) (all 91 files)
+> **Start here:** [Foundations](FOUNDATIONS.md) (10-min overview) · [Connections](CONNECTIONS.md) (shared mechanisms) · [Full Theorem Index](docs/THEOREM_INDEX.md) (all 95 files)
 
 ---
 
@@ -64,7 +64,7 @@ All jokes aside, the serious stuff is below:
 
 ## Quick Start
 
-Requires Lean 4 (`elan`, auto-pinned to `v4.32.1` via [`lean-toolchain`](lean-toolchain)) and Python 3 (stdlib only). Single-file checks take ~15–30s after `lake exe cache get`; a cold full 91-file build + audit takes several minutes.
+Requires Lean 4 (`elan`, auto-pinned to `v4.32.1` via [`lean-toolchain`](lean-toolchain)) and Python 3 (stdlib only). Single-file checks take ~15–30s after `lake exe cache get`; a cold full 95-file build + audit takes several minutes.
 
 ```bash
 # 1. Download prebuilt Mathlib oleans
@@ -74,7 +74,7 @@ lake exe cache get
 lake env lean -DwarningAsError=true StandaloneProofs/MechanisticInterpretability/PreNormGLUBilinearParityAndBalancedSignature.lean
 python -B -O scripts/audit.py StandaloneProofs/MechanisticInterpretability/PreNormGLUBilinearParityAndBalancedSignature.lean
 
-# 3. Or build & audit all 91 files
+# 3. Or build & audit all 95 files
 python -B -O scripts/audit.py
 ```
 
@@ -84,17 +84,17 @@ python -B -O scripts/audit.py
 
 | Category | Files | Focus |
 |---|---:|---|
-| [**Mechanistic Interpretability**](StandaloneProofs/MechanisticInterpretability/README.md) | 21 | Gated-MLP algebra, Kruskal/Jennrich recovery, attention gauge, superposition/SAE, attribution, decision topology |
+| [**Mechanistic Interpretability**](StandaloneProofs/MechanisticInterpretability/README.md) | 22 | Gated-MLP algebra, radial collapse & quadratic tomography, Kruskal/Jennrich recovery, attention gauge, superposition/SAE, attribution, decision topology |
 | [**Model Editing & Safety**](StandaloneProofs/ModelEditingAndSafety/README.md) | 10 | Gram/Farkas editing, S-Lemma/Calabi convexity, nonlinear LEACE, LoRA/task arithmetic, trojan pincers, DPO |
 | [**Floating-Point Verification**](StandaloneProofs/FloatingPointVerification/README.md) | 8 | `binary32` Galois & octagon domains, Higham cancellation, `bfloat16` argmax reversals, SmoothQuant/$E_8$, `Q16.16` quadratic dynamics |
-| [**Optimization & Learning Theory**](StandaloneProofs/OptimizationAndLearningTheory/README.md) | 9 | Neural Noether drift, Muon/polar descent, PAC-Bayes, KL–Gibbs RLHF, GRPO Doob martingales, Blackwell |
+| [**Optimization & Learning Theory**](StandaloneProofs/OptimizationAndLearningTheory/README.md) | 11 | Neural Noether drift, Muon/polar descent, PAC-Bayes, KL–Gibbs RLHF, GRPO Doob martingales, Blackwell, emergence thresholds & polynomial VC walls |
 | [**Automata & Observability**](StandaloneProofs/AutomataAndObservability/README.md) | 9 | Coalgebraic bisimulation, SSMs/DeltaNet, Schur–Jury & Bernstein enclosures, CoT parity, attention memory widths, entropy & diffusion walls |
 | [**Discrete Hodge & Transport**](StandaloneProofs/DiscreteHodgeAndTransport/README.md) | 6 | Weighted Hodge decomposition, cycle arbitrage & audits, Cheeger oversmoothing, Sinkhorn, Onsager EPR |
-| [**Sheaf Descent & Topology**](StandaloneProofs/SheafDescentAndTopology/README.md) | 7 | Čech & Boolean-frame descent, cellular sheaves, Eckmann–Hodge Betti, Leray nerves, tropical ReLU, CSPs |
+| [**Sheaf Descent & Topology**](StandaloneProofs/SheafDescentAndTopology/README.md) | 8 | Čech & Boolean-frame descent, cellular sheaves, slice lifting & hyperboloid gluing, Eckmann–Hodge Betti, Leray nerves, tropical ReLU, CSPs |
 | [**Cross-Field Bridges**](StandaloneProofs/CrossFieldBridges/README.md) | 7 | Strassen tensor rank, Eventown/Fourier & Boolean-cube minimax walls, Lawvere fixed points, Eisenberg–Noe clearing, POMDP opacity |
 | [**Number Theory**](StandaloneProofs/NumberTheory/README.md) *(late-stage branch)* | 14 | Mason–Stothers, $p$-derivations, conditional `abc`/Roth/Subspace, Habiro cohomology, Hecke/Brandt, Selberg sieve |
 
-**Totals** ([`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)): **91** files · **232,480** lines · **10,715** named theorems (**23,980** kernel theorems) · `0 sorry` · standard 3 axioms.
+**Totals** ([`docs/THEOREM_INDEX.md`](docs/THEOREM_INDEX.md)): **95** files · **239,604** lines · **11,032** named theorems (**24,718** kernel theorems) · `0 sorry` · standard 3 axioms.
 
 ---
 

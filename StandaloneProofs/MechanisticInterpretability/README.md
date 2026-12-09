@@ -1,6 +1,6 @@
 # Standalone Mechanistic Interpretability Proofs (`StandaloneProofs/MechanisticInterpretability/`)
 
-This directory contains **21 strictly standalone (`import Mathlib` only) Lean 4 modules** paired with **21 human-readable companion guides**, formalizing exact algebraic, geometric, topological, and causal laws in mechanistic interpretability: gated-MLP (`SwiGLU`/`GeGLU`/`ReGLU`) bilinear/cubic tensor identifiability and functional equivalence, Kruskal 3-way CP uniqueness, normalized-ball readout convexity, attention gauge/RoPE/MLA/induction/log-odds width/address pooling/KV-nullspace structure, sparse superposition / Welch / SAE / Neural Collapse / Top-$k$ MoE geometry, Möbius–Harsanyi / Shapley attribution obstructions & query design, causal abstraction & circuit faithfulness, multiscale causal emergence & Chain-of-Thought epiphenomenality, decision-region nerve topology, phase retrieval, and whole-block autoregressive decompilation.
+This directory contains **22 strictly standalone (`import Mathlib` only) Lean 4 modules** paired with **22 human-readable companion guides**, formalizing exact algebraic, geometric, topological, and causal laws in mechanistic interpretability: gated-MLP (`SwiGLU`/`GeGLU`/`ReGLU`) bilinear/cubic tensor identifiability and functional equivalence, radial-normalization collapse and visible quadratic tomography, Kruskal 3-way CP uniqueness, normalized-ball readout convexity, attention gauge/RoPE/MLA/induction/log-odds width/address pooling/KV-nullspace structure, sparse superposition / Welch / SAE / Neural Collapse / Top-$k$ MoE geometry, Möbius–Harsanyi / Shapley attribution obstructions & query design, causal abstraction & circuit faithfulness, multiscale causal emergence & Chain-of-Thought epiphenomenality, decision-region nerve topology, phase retrieval, and whole-block autoregressive decompilation.
 
 > **Scope & Mandatory Counterexample Guardrails:** Every theorem in this directory is proved unconditionally **within its stated algebraic or geometric hypotheses** (`0 sorry`, `0 admit`, exact axioms `{Classical.choice, Quot.sound, propext}`). In particular, no theorem here asserts unrestricted generality over arbitrary trained checkpoints without its explicit structural hypotheses:
 > - **Multi-neuron gated MLPs are *not* deterministically indefinite without pairwise orthogonality:** [`PreNormGLUBilinearParityAndBalancedSignature.lean`](./PreNormGLUBilinearParityAndBalancedSignature.lean) explicitly proves the 2D counterexample where two non-collinear `(1+, 1-)` neurons sum to $H_v = 3 I_2 \succ 0$ (strictly positive definite, empty nonzero null cone).
@@ -9,7 +9,7 @@ This directory contains **21 strictly standalone (`import Mathlib` only) Lean 4 
 
 ---
 
-## Index of All 21 Standalone Files
+## Index of All 22 Standalone Files
 
 | # | Module | Links | Plain-English Mathematical Summary | Primary Provenance Badge(s) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -34,6 +34,7 @@ This directory contains **21 strictly standalone (`import Mathlib` only) Lean 4 
 | 19 | `AttentionLogOddsRankCausalWidthAndAddressPooling` | [Guide](./AttentionLogOddsRankCausalWidthAndAddressPooling.md) · [Lean](./AttentionLogOddsRankCausalWidthAndAddressPooling.lean) | Exact necessary-and-sufficient minimum head-width characterizations via log-odds rank and four-corner rank for unmasked, causal, fixed-feature, and tied-embedding dot-product attention, plus reversible/masked address-pooling compilers and native Softmax value identifiability. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 20 | `SwiGLUWeightEquivalenceGateRigidityAndExactWidth` | [Guide](./SwiGLUWeightEquivalenceGateRigidityAndExactWidth.md) · [Lean](./SwiGLUWeightEquivalenceGateRigidityAndExactWidth.lean) | Full nonlinear SwiGLU whole-space functional equivalence via real-variable sigmoid-tail separation, exact minimum hidden width and gate-orientation rigidity, exterior-shell bi-Lipschitz injectivity, and terminal vocabulary-odds MLP identifiability. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 21 | `PartialShapleyQueryDesignAndSparseWitnesses` | [Guide](./PartialShapleyQueryDesignAndSparseWitnesses.md) · [Lean](./PartialShapleyQueryDesignAndSparseWitnesses.lean) | Exact minimal coalition query rosters certifying pairwise Shapley rankings under bounded uncertainty, intersection-closed Shapley budgets, optimal slab filters, and sparse Carathéodory extreme-point Shapley witnesses. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
+| 22 | `RadialNormalizationCollapseAndVisibleQuadraticTomography` | [Guide](./RadialNormalizationCollapseAndVisibleQuadraticTomography.md) · [Lean](./RadialNormalizationCollapseAndVisibleQuadraticTomography.lean) | Multi-stage positive-offset radial normalization collapse into a single `RadialForm` with all-input uniqueness (including on $\ker A$), visible-range bilinear pullback tomography and surjectivity boundaries for singular normalization maps, $< \binom{n+1}{2}$ adaptive scalar GLU lower bound, two-radius inversion, mixed complement equivalence, and the sharp $\binom{d+1}{2} + d - 1$ Sidon-power fixed-line probe threshold. | `Conditional Reduction / Cross-Domain Bridge` + `Exact Sharpening / Boundary Counterexample` |
 
 ---
 
@@ -42,7 +43,7 @@ This directory contains **21 strictly standalone (`import Mathlib` only) Lean 4 
 From the repository root:
 
 ```bash
-# Audit all 21 Mechanistic Interpretability modules (full build + axioms + hygiene + headers)
+# Audit all 22 Mechanistic Interpretability modules (full build + axioms + hygiene + headers)
 python -B -O scripts/audit.py StandaloneProofs/MechanisticInterpretability
 
 # Compile any individual file directly with warnings-as-errors

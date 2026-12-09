@@ -1,12 +1,12 @@
 # Standalone Sheaf Descent & Combinatorial Topology Proofs (`StandaloneProofs/SheafDescentAndTopology/`)
 
-This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing constructive finite Čech effective descent, finite Boolean-frame and clopen-interchange descent, cellular-sheaf $H^1$ gluing obstructions, finite real simplicial cochain complexes and Eckmann–Hodge Betti numbers, hollow-simplex obstructions, Leray convex-cover nerve completeness, Zaslavsky hyperplane-arrangement capacity walls, constructive Ovchinnikov max-min / tropical ReLU compilers, cyclic-carry / sheaf-CSP / Tseitin proof-complexity blindness walls, and multi-chart tube descent / topological program algebra.
+This directory contains **8 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing constructive finite Čech effective descent, finite Boolean-frame and clopen-interchange descent, cellular-sheaf $H^1$ gluing obstructions, slice-to-global decision lifting and hyperboloid 2-D quotient / cover-nerve sheaf gluing, finite real simplicial cochain complexes and Eckmann–Hodge Betti numbers, hollow-simplex obstructions, Leray convex-cover nerve completeness, Zaslavsky hyperplane-arrangement capacity walls, constructive Ovchinnikov max-min / tropical ReLU compilers, cyclic-carry / sheaf-CSP / Tseitin proof-complexity blindness walls, and multi-chart tube descent / topological program algebra.
 
 > **Scope & Non-Claims:** Every theorem in this directory is proved unconditionally for **finite covers, finite abstract simplicial complexes over $\mathbb{R}$, finite hyperplane arrangements, and finite piecewise-affine collections** (`0 sorry`, `0 admit`, exact axioms `{Classical.choice, Quot.sound, propext}`). Singular homology of non-triangulable infinite topological spaces and arbitrary Grothendieck sites are outside scope.
 
 ---
 
-## Index of All 7 Standalone Files
+## Index of All 8 Standalone Files
 
 | # | Module | Links | Plain-English Mathematical Summary | Primary Provenance Badge(s) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -17,6 +17,7 @@ This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 m
 | 5 | `CyclicCarryCohomologySheafCSPAndTseitinBlindness` | [Guide](./CyclicCarryCohomologySheafCSPAndTseitinBlindness.md) · [Lean](./CyclicCarryCohomologySheafCSPAndTseitinBlindness.lean) | Cyclic carry 2-cocycle group extensions, sheaf-cohomological CSP polymorphism obstructions (Schaefer `1-in-3-SAT` tetrahedron LP/$\mathbb{F}_2$ mirage), Tseitin formula $(|V| - 1)$-local blindness walls, and transducer-cohomology bridges. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 6 | `MultiChartTubeDescentAndTopologicalProgramAlgebra` | [Guide](./MultiChartTubeDescentAndTopologicalProgramAlgebra.md) · [Lean](./MultiChartTubeDescentAndTopologicalProgramAlgebra.lean) | Multi-chart Čech tube descent, compositional topological program algebra, constructive shortest-program synthesis ($< |S|$ steps) with closed dual invariants, semiconjugate quotient-lifted replay, and stabilized fiber-quotient metric holonomy. | `Conditional Reduction / Cross-Domain Bridge` + `Exact Sharpening / Boundary Counterexample` |
 | 7 | `FiniteBooleanFrameAndClopenInterchangeDescent` | [Guide](./FiniteBooleanFrameAndClopenInterchangeDescent.md) · [Lean](./FiniteBooleanFrameAndClopenInterchangeDescent.lean) | Finite Boolean-frame descent, marked zero-extended pullbacks, finite Boolean atom patching, independent finite-clopen flag descent, and strict-atlas state-closure / descent interchange. | `Mechanization of Known Theorem` + `Conditional Reduction / Cross-Domain Bridge` |
+| 8 | `SliceDecisionLiftingAndHyperboloidGluing` | [Guide](./SliceDecisionLiftingAndHyperboloidGluing.md) · [Lean](./SliceDecisionLiftingAndHyperboloidGluing.lean) | Unconditional affine/continuous slice-to-global decision lifting, 4-corner curl floors, and principal-plane hyperboloid matching paired with the sharp 3-D parabolic-arch counterexample to disconnection lifting; exact biased normalized hyperboloid boundary algebra, 2-D cylindrical behavioral quotient collapse with ball-certificate descent; and cover-nerve cellular-sheaf $H^0/H^1$ gluing, Hodge energy floors, and low-rank edit survival. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
 
 ---
 
@@ -25,7 +26,7 @@ This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 m
 From the repository root:
 
 ```bash
-# Audit all 7 Sheaf Descent & Topology modules (full build + axioms + hygiene + headers)
+# Audit all 8 Sheaf Descent & Topology modules (full build + axioms + hygiene + headers)
 python -B -O scripts/audit.py StandaloneProofs/SheafDescentAndTopology
 
 # Compile any individual file directly with warnings-as-errors

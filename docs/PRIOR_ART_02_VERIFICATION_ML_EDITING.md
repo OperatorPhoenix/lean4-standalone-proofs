@@ -1,6 +1,6 @@
-# Prior Art & Literature Attribution — Mechanistic Interpretability, Model Editing & Floating-Point Verification (39 Files)
+# Prior Art & Literature Attribution — Mechanistic Interpretability, Model Editing & Floating-Point Verification (40 Files)
 
-Public prior-art attribution and scope notes for all 39 standalone Lean 4 modules across `StandaloneProofs/MechanisticInterpretability/` (21 files), `StandaloneProofs/ModelEditingAndSafety/` (10 files), and `StandaloneProofs/FloatingPointVerification/` (8 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
+Public prior-art attribution and scope notes for all 40 standalone Lean 4 modules across `StandaloneProofs/MechanisticInterpretability/` (22 files), `StandaloneProofs/ModelEditingAndSafety/` (10 files), and `StandaloneProofs/FloatingPointVerification/` (8 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
 
 ## Provenance Categories
 
@@ -11,7 +11,7 @@ Public prior-art attribution and scope notes for all 39 standalone Lean 4 module
 
 ---
 
-## Mechanistic Interpretability (StandaloneProofs/MechanisticInterpretability/, 21 files)
+## Mechanistic Interpretability (StandaloneProofs/MechanisticInterpretability/, 22 files)
 
 ### 1. [AttentionCircuitCompositionInductionHeadsAndPathAlgebra](../StandaloneProofs/MechanisticInterpretability/AttentionCircuitCompositionInductionHeadsAndPathAlgebra.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/AttentionCircuitCompositionInductionHeadsAndPathAlgebra.md))
 
@@ -871,7 +871,65 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   fixed-stalk-dimension cellular sheaves; nonlinear downstream weight-edit dynamics are outside
   this linear coboundary rank cap.
 
-### 17. [RankOnePhaseRetrievalAndGrassmannSylvesterTomography](../StandaloneProofs/MechanisticInterpretability/RankOnePhaseRetrievalAndGrassmannSylvesterTomography.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/RankOnePhaseRetrievalAndGrassmannSylvesterTomography.md))
+### 17. [RadialNormalizationCollapseAndVisibleQuadraticTomography](../StandaloneProofs/MechanisticInterpretability/RadialNormalizationCollapseAndVisibleQuadraticTomography.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/RadialNormalizationCollapseAndVisibleQuadraticTomography.md))
+
+**Topic:** Radial Normalization Collapse, Visible Quadratic Tomography, and Sharp Fixed-Line Probe Design
+
+**Prior Art & Attribution**
+
+- **Provenance:** `Conditional Reduction / Cross-Domain Bridge` + `Exact Sharpening / Boundary Counterexample`.
+- **Verified Literature Citations:**
+  - **René Descartes**, *La Géométrie*, 1637 (Descartes' rule of signs for real polynomials,
+    applied via Mathlib's `Polynomial.roots_countP_pos_le_signVariations` to prove sparse
+    monomial separation on positive Sidon-power nodes).
+  - **Simon Sidon**, "Ein Satz über trigonometrische Polynome und seine Anwendung in der Theorie
+    der Fourier-Reihen," *Mathematische Annalen* 106:536–539, 1932 (distinct pairwise sums of
+    lacunary exponent sets `2^i + 2^j`).
+  - **Radu Balan, Pete Casazza & Dan Edidin**, "On signal reconstruction without phase,"
+    *Applied and Computational Harmonic Analysis* 20(3):345–356, 2006 (complement property for
+    masked quadratic measurement injectivity, generalized here to the mixed linear–quadratic
+    complement property).
+  - **Biao Zhang & Rico Sennrich**, "Root Mean Square Layer Normalization," *NeurIPS 2019*;
+    **Noam Shazeer**, "GLU Variants Improve Transformer," arXiv:2002.05202, 2020 (Pre-RMSNorm
+    and unit-sum gated linear unit architectures).
+  - **Michael T. Pearce, Thomas Dooms, Alice Rigg, Jose M. Oramas & Lee Sharkey**, "Bilinear MLPs
+    enable weight-based mechanistic interpretability," *ICLR 2025* (symmetric bilinear interaction
+    operators and matrices for gated/bilinear MLP analysis).
+- **Exact Contributions Beyond Prior Art:**
+  - Establishes exact closure of stacked positive-offset normalized linear maps under a single
+    `RadialForm` composition algebra (`RadialForm.eval_stack`), proves all-input uniqueness even on
+    `ker A` (`radial_realization_unique`), characterizes visible-range finite quadratic tomography
+    and surjectivity boundaries for singular normalization maps (`finite_visible_pullback_iff`,
+    `finite_prenorm_reads_iff_visible_quadratic`, `ambient_identifiability_iff_surjective`) with an
+    adaptive `< choose (n + 1) 2` query lower bound for scalar GLU antipodal oracles
+    (`adaptive_scalar_glu_lower_bound`), and proves the exact fixed-line identifiability threshold
+    `m ≥ choose (d + 1) 2 + d - 1` for unit-offset PSD radial realizations via the mixed complement
+    equivalence (`mixed_complement_iff_identifies`), an all-radius PSD obstruction below the bound
+    (`undersized_fixed_lines_psd_ambiguity`), and a deterministic positive Sidon-power design above
+    it (`sidon_identifies`, `exists_identifying_design_iff`).
+
+**Scope & Non-Claims**
+
+- **Positive offset & bias-free normalization:** Radial collapse (`RadialForm.eval_comp`,
+  `two_normalized_linear_stages`) requires strictly positive denominator offsets (`0 < constant`,
+  `0 < e₁, e₂`) and zero additive bias between stages. Exact antipodal GLU tomography
+  (`prenorm_glu_residual_antipodal_collapse`, `finite_prenorm_reads_iff_visible_quadratic`)
+  requires zero additive shift bias and a unit-sum gate `ψ z + ψ (-z) = 1`.
+- **Unit-offset gauge fixing:** Multiplying `(A, c, Q)` by `(√λ • A, λ * c, λ • Q)` for `λ > 0`
+  leaves `eval` unchanged; identifiability (`radial_realization_unique`, `two_radius_reconstruction`,
+  `exists_identifying_design_iff`) fixes the gauge `constant = 1` and assumes `A ≠ 0` (since
+  `A = 0` identically hides `Q`).
+- **Fixed-line vs. adaptive radial probing:** The sharp threshold `choose (d + 1) 2 + d - 1`
+  (`exists_identifying_design_iff`) governs non-adaptive fixed-line designs where the probe lines
+  `v : Fin m → ℝ^d` are fixed in advance (with `t ∈ {1, 2}` sufficient above the bound and all
+  radii `t ∈ ℝ` insufficient below it). Adaptive line selection or vector-valued outputs of rank
+  `> 1` can reduce the required line count and are not ruled out by
+  `undersized_fixed_lines_psd_ambiguity`.
+- **Exact noiseless reads:** All algebraic inversion and tomography theorems assume exact
+  real-valued evaluations; finite-precision conditioning of high-degree Sidon powers `t ^ (2 ^ j)`
+  and noisy estimation rates are outside the scope of this formalization.
+
+### 18. [RankOnePhaseRetrievalAndGrassmannSylvesterTomography](../StandaloneProofs/MechanisticInterpretability/RankOnePhaseRetrievalAndGrassmannSylvesterTomography.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/RankOnePhaseRetrievalAndGrassmannSylvesterTomography.md))
 
 **Topic:** Rank-One & Subspace Phase Retrieval, Grassmann–Sylvester Inertia, Minimax Noise Floors, and Depth-2 Pre-Norm Parity Obstructions
 
@@ -927,7 +985,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   lying in Layer-2 LayerNorm's constant-mean kernel); generic bias-free Depth-2 Pre-RMSNorm stacks
   and nonzero shift biases break exact radical-free cancellation.
 
-### 18. [SparseSuperpositionWelchAndSAEObstructions](../StandaloneProofs/MechanisticInterpretability/SparseSuperpositionWelchAndSAEObstructions.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SparseSuperpositionWelchAndSAEObstructions.md))
+### 19. [SparseSuperpositionWelchAndSAEObstructions](../StandaloneProofs/MechanisticInterpretability/SparseSuperpositionWelchAndSAEObstructions.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SparseSuperpositionWelchAndSAEObstructions.md))
 
 **Topic:** Sparse Superposition, Welch Coherence Interference, SAE Obstructions, Circuit Identifiability & Group-Fourier Exact Reads
 
@@ -993,7 +1051,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   representations on `ZMod p` for arbitrary moduli `p`; it makes no empirical claim about SGD or
   grokking training dynamics.
 
-### 19. [SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes](../StandaloneProofs/MechanisticInterpretability/SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes.md))
+### 20. [SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes](../StandaloneProofs/MechanisticInterpretability/SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SwiGLUPruningWarrantyAndMultiBlockDirectionalTubes.md))
 
 **Topic:** Data-Free `SwiGLU` Pruning Warranties, Coupled Hadamard-Gram Bounds & Huber-Capped Multi-Block Tubes
 
@@ -1034,7 +1092,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   `u ⊥ e` (i.e., `dim E ≥ 2`) and caller-supplied local center-Jacobian and Hessian bounds `L₁, H₂`
   on the upstream ball `B(h₀, r₀)`.
 
-### 20. [SwiGLUWeightEquivalenceGateRigidityAndExactWidth](../StandaloneProofs/MechanisticInterpretability/SwiGLUWeightEquivalenceGateRigidityAndExactWidth.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SwiGLUWeightEquivalenceGateRigidityAndExactWidth.md))
+### 21. [SwiGLUWeightEquivalenceGateRigidityAndExactWidth](../StandaloneProofs/MechanisticInterpretability/SwiGLUWeightEquivalenceGateRigidityAndExactWidth.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/SwiGLUWeightEquivalenceGateRigidityAndExactWidth.md))
 
 **Topic:** SwiGLU Weight Equivalence, Gate Rigidity, Exact Quadratic Width, and Decoder Identifiability
 
@@ -1097,7 +1155,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   the ternary realization width `N` in `pairedIntegerWrite_eq_ternary` depends on the integer
   coefficient heights of the null-space witness and is not claimed to be uniformly bounded.
 
-### 21. [WholeBlockDecompilationAndAutoregressiveArgmaxReset](../StandaloneProofs/MechanisticInterpretability/WholeBlockDecompilationAndAutoregressiveArgmaxReset.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/WholeBlockDecompilationAndAutoregressiveArgmaxReset.md))
+### 22. [WholeBlockDecompilationAndAutoregressiveArgmaxReset](../StandaloneProofs/MechanisticInterpretability/WholeBlockDecompilationAndAutoregressiveArgmaxReset.lean) ([Guide](../StandaloneProofs/MechanisticInterpretability/WholeBlockDecompilationAndAutoregressiveArgmaxReset.md))
 
 **Topic:** Whole-Block Decompilation, Multi-Chart Micro-Atlases & Autoregressive Argmax Reset
 

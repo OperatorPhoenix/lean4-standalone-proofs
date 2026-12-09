@@ -1,12 +1,12 @@
 # Standalone Optimization & Learning Theory Proofs (`StandaloneProofs/OptimizationAndLearningTheory/`)
 
-This directory contains **9 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing neural Noether conservation laws and discrete $O(\eta^2)$ drift, Muon spectral-norm steepest descent and Newton–Schulz polar orthogonalization, mirror-descent / natural-gradient duality, finite Donsker–Varadhan & quantized PAC-Bayes / balanced-LoRA Rademacher generalization bounds, KL–Softmax / DPO–Gibbs / InfoNCE duality, certified GRPO trait-selection Doob-martingale attribution and monitor-evasion humps, Chinchilla AM-GM scaling, Edge-of-Stability stochastic noise escape, finite & dynamic Blackwell comparison of experiments, exact Csiszár KL information projection, and Micchelli–Rivlin optimal recovery / Ulam–Rényi corrupted-query complexity.
+This directory contains **11 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing neural Noether conservation laws and discrete $O(\eta^2)$ drift, Muon spectral-norm steepest descent and Newton–Schulz polar orthogonalization, mirror-descent / natural-gradient duality, finite Donsker–Varadhan & quantized PAC-Bayes / balanced-LoRA Rademacher generalization bounds, KL–Softmax / DPO–Gibbs / InfoNCE duality, certified GRPO trait-selection Doob-martingale attribution and monitor-evasion humps, Chinchilla AM-GM scaling, compositional vs. topological emergence under smooth cross-entropy loss, Edge-of-Stability stochastic noise escape, finite & dynamic Blackwell comparison of experiments, exact Csiszár KL information projection, Micchelli–Rivlin optimal recovery / Ulam–Rényi corrupted-query complexity, and Sauer–Shelah–Perles / Radon / Veronese polynomial-threshold VC walls for procedural boundary neurons.
 
 > **Scope & Non-Claims:** Every theorem in this directory is proved unconditionally within its declared finite-dimensional optimization, finite-probability, or tabular/convex model (`0 sorry`, `0 admit`, exact axioms `{Classical.choice, Quot.sound, propext}`). Continuous-time Noether invariants are explicitly contrasted with $O(\eta^2)$ discrete-step drift; Doob-martingale tokenwise KL attribution assumes declared prefix conditional trait expectations; the 3-class deceptive softmax hump models tabular softmax normalization without shared-feature cross-transfer.
 
 ---
 
-## Index of All 9 Standalone Files
+## Index of All 11 Standalone Files
 
 | # | Module | Links | Plain-English Mathematical Summary | Primary Provenance Badge(s) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -19,6 +19,8 @@ This directory contains **9 strictly standalone (`import Mathlib` only) Lean 4 m
 | 7 | `BlackwellExperimentComparisonAndGarblingRecovery` | [Guide](./BlackwellExperimentComparisonAndGarblingRecovery.md) · [Lean](./BlackwellExperimentComparisonAndGarblingRecovery.lean) | Complete finite Blackwell comparison of experiments (garbling iff payoff dominance), two-stage causal, controlled, feedback, and selective-reveal dynamic Blackwell theorems, and binary-decision reversibility of finite garblings. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 8 | `KLInformationProjectionAndDecisionRadius` | [Guide](./KLInformationProjectionAndDecisionRadius.md) · [Lean](./KLInformationProjectionAndDecisionRadius.lean) | Exact closed-form Csiszár KL information projection onto strict categorical argmax cones, event-comparison half-spaces, and minimum KL cost of prescribing a forced binary greedy path. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 9 | `OptimalRecoveryMomentDualityAndCorruptedQueries` | [Guide](./OptimalRecoveryMomentDualityAndCorruptedQueries.md) · [Lean](./OptimalRecoveryMomentDualityAndCorruptedQueries.lean) | Micchelli–Rivlin optimal recovery on centrally symmetric convex signal classes, finite moment-matching minimax duality with observation noise, and exact adaptive vs. nonadaptive Ulam–Rényi query complexity with up to $k$ corrupted answers. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
+| 10 | `SmoothCrossEntropyLossAndTopologicalEmergence` | [Guide](./SmoothCrossEntropyLossAndTopologicalEmergence.md) · [Lean](./SmoothCrossEntropyLossAndTopologicalEmergence.lean) | Compositional multi-step slope amplification ($\ge (T/2)v$) and telescoping autoregressive total-variation coupling, sharp two-sided power-law emergence scale sandwich ($N_{\mathrm{fail}} \le N_{\mathrm{exact}}^* \le N^*$) with exact Chinchilla compute-budget equivalence, and an explicit everywhere-differentiable cross-entropy family exhibiting a discontinuous Čech-nerve Euler-characteristic jump ($\chi: 0 \to 1$) across a mandatory $\ge \log 2$ tie barrier. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
+| 11 | `PolynomialThresholdVCDimensionAndProceduralCapacityWalls` | [Guide](./PolynomialThresholdVCDimensionAndProceduralCapacityWalls.md) · [Lean](./PolynomialThresholdVCDimensionAndProceduralCapacityWalls.lean) | Full inductive Sauer–Shelah–Perles growth lemma, Radon's partition theorem and sharp linear/affine halfspace VC ceilings ($d$ and $d+1$), exact stars-and-bars Veronese degree-$D$ polynomial threshold VC wall $\binom{p+D}{D}$ (dualized to parameter-space polynomials), $H$-fold Boolean combination product bounds with near-linear shattering ceiling, and symbolic degree-$2^k$ capacity walls for complex-quadratic escape-time / `Quadro` boundary neurons. | `Mechanization of Known Theorem` + `Conditional Reduction / Cross-Domain Bridge` |
 
 ---
 
@@ -27,7 +29,7 @@ This directory contains **9 strictly standalone (`import Mathlib` only) Lean 4 m
 From the repository root:
 
 ```bash
-# Audit all 9 Optimization & Learning Theory modules (full build + axioms + hygiene + headers)
+# Audit all 11 Optimization & Learning Theory modules (full build + axioms + hygiene + headers)
 python -B -O scripts/audit.py StandaloneProofs/OptimizationAndLearningTheory
 
 # Compile any individual file directly with warnings-as-errors

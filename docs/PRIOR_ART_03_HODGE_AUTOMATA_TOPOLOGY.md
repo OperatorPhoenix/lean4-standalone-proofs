@@ -1,6 +1,6 @@
-# Prior Art & Literature Attribution — Optimization, Automata, Discrete Hodge, Sheaf Descent & Cross-Field Bridges (38 Files)
+# Prior Art & Literature Attribution — Optimization, Automata, Discrete Hodge, Sheaf Descent & Cross-Field Bridges (41 Files)
 
-Public prior-art attribution and scope notes for all 38 standalone Lean 4 modules across `StandaloneProofs/OptimizationAndLearningTheory/` (9 files), `StandaloneProofs/AutomataAndObservability/` (9 files), `StandaloneProofs/DiscreteHodgeAndTransport/` (6 files), `StandaloneProofs/SheafDescentAndTopology/` (7 files), and `StandaloneProofs/CrossFieldBridges/` (7 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
+Public prior-art attribution and scope notes for all 41 standalone Lean 4 modules across `StandaloneProofs/OptimizationAndLearningTheory/` (11 files), `StandaloneProofs/AutomataAndObservability/` (9 files), `StandaloneProofs/DiscreteHodgeAndTransport/` (6 files), `StandaloneProofs/SheafDescentAndTopology/` (8 files), and `StandaloneProofs/CrossFieldBridges/` (7 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
 
 ## Provenance Categories
 
@@ -11,7 +11,7 @@ Public prior-art attribution and scope notes for all 38 standalone Lean 4 module
 
 ---
 
-## Optimization & Learning Theory (StandaloneProofs/OptimizationAndLearningTheory/, 9 files)
+## Optimization & Learning Theory (StandaloneProofs/OptimizationAndLearningTheory/, 11 files)
 
 ### 1. [BlackwellExperimentComparisonAndGarblingRecovery](../StandaloneProofs/OptimizationAndLearningTheory/BlackwellExperimentComparisonAndGarblingRecovery.lean) ([Guide](../StandaloneProofs/OptimizationAndLearningTheory/BlackwellExperimentComparisonAndGarblingRecovery.md))
 
@@ -379,6 +379,126 @@ function-approximation error in DPO, or non-tabular continuous action spaces.
 - Applies to finite hypothesis spaces `ι`, finite sample rosters `Fin n`, and real finite
   matrices; does not formalize continuous-measure PAC-Bayes posteriors, infinite-dimensional RKHS
   covering numbers, or data-dependent Rademacher symmetrization tails.
+
+### 10. [PolynomialThresholdVCDimensionAndProceduralCapacityWalls](../StandaloneProofs/OptimizationAndLearningTheory/PolynomialThresholdVCDimensionAndProceduralCapacityWalls.lean) ([Guide](../StandaloneProofs/OptimizationAndLearningTheory/PolynomialThresholdVCDimensionAndProceduralCapacityWalls.md))
+
+**Topic:** Polynomial-Threshold VC Dimension, Sauer–Shelah–Perles Growth, Radon Halfspace Ceilings & Procedural Boundary-Neuron Capacity Walls
+
+**Prior Art & Attribution**
+
+- **Provenance Badge:** `Mechanization of Known Theorem` (Parts I–III: Sauer–Shelah–Perles lemma,
+  Radon's partition theorem, linear/affine/polynomial threshold VC ceilings, and $H$-fold Boolean
+  combination product growth bounds) + `Conditional Reduction / Cross-Domain Bridge` (Part IV:
+  parameter-space Veronese linearization and symbolic degree-$2^k$ instantiation to iterated
+  complex-quadratic escape-time conjunctions and the 3-parameter `Quadro` boundary neuron).
+- **Verified Literature Citations:**
+  - **Johann Radon**, "Mengen konvexer Körper, die einen gemeinsamen Punkt enthalten,"
+    *Mathematische Annalen* 83:113–115, 1921 (Radon's partition theorem in $\mathbb{R}^d$).
+  - **Thomas M. Cover**, "Geometrical and statistical properties of systems of linear inequalities
+    with applications in pattern recognition," *IEEE Transactions on Electronic Computers*
+    EC-14(3):326–334, 1965 (dichotomy counting for linear and polynomial-feature thresholds).
+  - **Hugh E. Warren**, "Lower bounds for approximation by nonlinear manifolds," *Transactions of
+    the American Mathematical Society* 133(1):167–178, 1968; **Paul W. Goldberg & Mark R. Jerrum**,
+    "Bounding the Vapnik–Chervonenkis dimension of concept classes parameterized by real numbers,"
+    *Machine Learning* 18(2–3):131–148, 1995 (tighter real-algebraic Betti-number VC bounds
+    $O(p \log(H D))$ for semi-algebraic / polynomial-threshold families).
+  - **Vladimir N. Vapnik & Alexey Ya. Chervonenkis**, "On the uniform convergence of relative
+    frequencies of events to their probabilities," *Theory of Probability and Its Applications*
+    16(2):264–280, 1971 (VC dimension and growth function).
+  - **Norbert Sauer**, "On the density of families of sets," *Journal of Combinatorial Theory,
+    Series A* 13(1):145–147, 1972; **Saharon Shelah**, "A combinatorial problem; stability and
+    order for models and theories in infinitary languages," *Pacific Journal of Mathematics*
+    41(1):247–261, 1972 (Sauer–Shelah–Perles lemma).
+  - **Martin Anthony & Peter L. Bartlett**, *Neural Network Learning: Theoretical Foundations*,
+    Cambridge University Press, 1999 (VC bounds for linear, polynomial, and $H$-fold Boolean
+    combinations of threshold units).
+  - **Dağlı, Dağlı & Dağlı**, `arXiv:2612.10752` (2026) (finite-parameter complex-quadratic
+    procedural boundary neurons and the 3-parameter axis-aligned `Quadro` escape-time aperture).
+
+**Scope & Non-Claims**
+
+- **Veronese linearization vs. real-algebraic geometry (Warren / Milnor–Thom / Goldberg–Jerrum):**
+  Part III and Part IV establish the elementary Veronese linearization upper bound
+  $M_k = \binom{p + D_k}{D_k}$ per degree-$D_k$ polynomial threshold in $p$ variables, yielding a
+  total effective dimension $M_{\mathrm{tot}} = \sum_{k < H} \binom{p + D_k}{D_k}$ and VC ceiling
+  $O(M_{\mathrm{tot}} \log M_{\mathrm{tot}})$ using purely combinatorial and linear-algebraic
+  proofs (Sauer–Shelah–Perles + Radon). For free-coefficient degree-$D$ polynomial thresholds on
+  $\mathbb{R}^p$ (`PolyThresholdClass p D`), the bound $\binom{p + D}{D}$ is sharp (as
+  explicitly witnessed at $D = 1$ by `polyThreshold_one_shatters_simplex`). For low-parameter
+  algebraic families with $p \ll \binom{p + D}{D}$ (such as $p = 3$ complex-quadratic iterations
+  of degree $D_k = 2^k$), **Warren (1968)**, **Milnor–Thom (1964–1965)**, and
+  **Goldberg–Jerrum (1995)** tighten the degree dependence from $\binom{p + D}{D}$ down to
+  $O(p \log(H D))$ (hence $O(p H)$ for $D_k = 2^k$) using Morse-theoretic Betti-number bounds on
+  real semi-algebraic varieties; those real-algebraic topology bounds are **not** formalized here.
+- **Combinatorial capacity ceilings vs. probabilistic generalization:** This file proves exact
+  deterministic dichotomy bounds and finite shattering impossibility ceilings. Probabilistic
+  uniform-convergence theorems (double-sample symmetrization, Hoeffding/McDiarmid concentration,
+  and PAC sample-complexity tails) are outside the scope of this module.
+- **Exact real arithmetic:** Complex-quadratic escape-time predicates in Part IV are analyzed over
+  exact $\mathbb{R}$ and $\mathbb{C}$, without finite-precision quantization or rounding effects.
+
+### 11. [SmoothCrossEntropyLossAndTopologicalEmergence](../StandaloneProofs/OptimizationAndLearningTheory/SmoothCrossEntropyLossAndTopologicalEmergence.lean) ([Guide](../StandaloneProofs/OptimizationAndLearningTheory/SmoothCrossEntropyLossAndTopologicalEmergence.md))
+
+**Topic:** Smooth Cross-Entropy Loss, Compositional Scaling Thresholds, and Topological Emergence
+
+**Prior Art & Attribution**
+
+- **Provenance:** **`Mechanization of Known Theorem`** + **`Exact Sharpening / Boundary Counterexample`** + **`Conditional Reduction / Cross-Domain Bridge`**.
+- **Emergent Abilities & Compositional Metric Discontinuity:**
+  - Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani
+    Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol
+    Vinyals, Percy Liang, Jeff Dean, and William Fedus (TMLR 2022, `arXiv:2206.07682`), *"Emergent
+    Abilities of Large Language Models"* — empirical characterization of sharp capability jumps
+    with scale.
+  - Rylan Schaeffer, Brando Miranda, and Sanmi Koyejo (NeurIPS 2023, Outstanding Paper,
+    `arXiv:2304.15004`), *"Are Emergent Abilities of Large Language Models a Mirage?"* — sharp
+    apparent jumps in nonlinear/compositional multi-step metrics `(1 - ε)^T` induced by smooth
+    power-law per-token error decay `ε(N) = C N^{-α}`.
+- **Autoregressive Perturbation Coupling:**
+  - Alessandro Abate, Frank Redig, and Ilya Tkachev (2014), *"On the effect of perturbation of
+    conditional probabilities in total variation"*, *Statistics & Probability Letters* 88, pp. 1–8
+    — finite-horizon perturbed conditional kernel total-variation bounds.
+- **Compute-Optimal Scaling Laws:**
+  - Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza
+    Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan,
+    Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon
+    Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, and Laurent Sifre
+    (DeepMind, 2022, `arXiv:2203.15556`), *"Training Compute-Optimal Large Language Models"* —
+    compute-optimal parameter allocation `N*(C)` under `κ N D = C`.
+- **Decision-Region Topology & Čech Nerve Euler Characteristic:**
+  - Paul Alexandroff (1928) and Jean Leray (1945) — simplicial Čech nerve of a finite cover and
+    Euler characteristic invariants.
+  - Gregory Naitzat, Andrey Zhitnikov, and Lek-Heng Lim (JMLR 2020, `arXiv:2004.06093`),
+    *"Topology of Deep Neural Networks"* — topological invariants of neural decision regions.
+- **Exact Sharpenings & Bridges Formalized Here:**
+  - Exact chain-rule slope lower bound `(T / 2) * v` at `halfSuccessErr T`, unbounded slope
+    amplification, and joint Bernoulli / autoregressive trajectory TV / coarse pattern-event
+    coupling (`compositional_trajectory_slope_amplification`,
+    `compositional_slope_exceeds_any_threshold`, `compositional_cliff_ratio`,
+    `autoregressive_exact_match_bernoulli_and_tv_bridge`).
+  - Two-sided scale sandwich `N_fail ≤ N_exact* ≤ N*`, converse exponential failure wall below
+    `N_fail`, multiplicative horizon scaling, and exact Chinchilla compute-budget biconditional
+    (`exact_emergence_scale_iff`, `emergence_failure_wall_below_scale`,
+    `emergence_threshold_sandwich`, `chinchilla_compute_for_emergence_threshold`).
+  - Explicit everywhere-differentiable cross-entropy witness exhibiting a discontinuous Čech-nerve
+    Euler-characteristic jump `0 → 1` and mandatory zero-margin / `≥ log 2` cross-entropy barrier
+    (`smooth_ceLoss_genuine_topological_bifurcation`).
+
+**Scope & Non-Claims**
+
+- **Mechanism A (Compositional Amplification & Scaling Thresholds):** Applies to exact real-valued
+  independent/uniform per-step error trajectories `(1 - ε)^T`, finite-alphabet discrete-time
+  autoregressive policies (`[Fintype V]`), and deterministic parametric power laws
+  `ε(N) = C N^{-α}` paired with exact Chinchilla allocation `chinchillaOptN`. Does not derive
+  empirical scaling exponents `(α, α_c, β_c)` from finite-sample neural network optimization or
+  data-manifold structure.
+- **Mechanism B (Smooth Cross-Entropy to Topological Bifurcation):** Exhibits an explicit
+  everywhere-differentiable 2-class real logit family `f : ℝ → ℝ → Fin 2 → ℝ` and proves the
+  general IVT zero-margin / `≥ log 2` cross-entropy barrier for any continuous `C`-class score
+  homotopy (`C ≥ 2`). Certifies that smoothness of `t ↦ ceLoss (f t x) y` does not prevent genuine
+  discontinuous Čech-nerve and Euler-characteristic jumps in argmax decision topology; does not
+  claim that every observed benchmark jump in large language models is topological rather than
+  metric-induced.
 
 ---
 
@@ -1178,7 +1298,7 @@ far-from-equilibrium mass-action kinetics (`J_e = k_e^+ - k_e^-`, logarithmic
 
 ---
 
-## Sheaf Descent & Topology (StandaloneProofs/SheafDescentAndTopology/, 7 files)
+## Sheaf Descent & Topology (StandaloneProofs/SheafDescentAndTopology/, 8 files)
 
 ### 1. [ConvexCoverLerayNerveAndZaslavskyHyperplaneWall](../StandaloneProofs/SheafDescentAndTopology/ConvexCoverLerayNerveAndZaslavskyHyperplaneWall.lean) ([Guide](../StandaloneProofs/SheafDescentAndTopology/ConvexCoverLerayNerveAndZaslavskyHyperplaneWall.md))
 
@@ -1441,6 +1561,62 @@ Applies to finite abstract simplicial complexes over `ℝ` (`Finset (Finset ι)`
 torsion homology over `ℤ` or singular homology of non-triangulable spaces). Margin persistence
 stability is conditional on a verified parameter-space Lipschitz bound `L_θ` and strict positive
 margin `η₀ > 0`.
+
+### 8. [SliceDecisionLiftingAndHyperboloidGluing](../StandaloneProofs/SheafDescentAndTopology/SliceDecisionLiftingAndHyperboloidGluing.lean) ([Guide](../StandaloneProofs/SheafDescentAndTopology/SliceDecisionLiftingAndHyperboloidGluing.md))
+
+**Topic:** Slice-to-Global Decision Lifting, Hyperboloid Boundary Algebra, 2-D Quotient Collapse & Cover-Nerve Sheaf Gluing
+
+**Prior Art & Attribution**
+
+- **Provenance Badge:** `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge`.
+- **Decision-Region Topology of Neural Networks:**
+  - Gregory Naitzat, Andrey Zhitnikov, and Lek-Heng Lim (2020), *"Topology of Deep Neural
+    Networks"*, *Journal of Machine Learning Research* 21(184), pp. 1–40 (`arXiv:2004.06093`).
+  - J. Elisenda Grigsby and Kathryn Lindsey (2022), *"On transversality of bent hyperplane
+    arrangements and the topological expressiveness of ReLU neural networks"*, *SIAM Journal on
+    Applied Algebra and Geometry* 6(2), pp. 216–242 (`arXiv:2008.09052`).
+- **Cellular Sheaf Hodge Theory & Graph Cohomology:**
+  - Beno Eckmann (1944), *"Harmonische Funktionen und Randwertaufgaben in einem Komplex"*,
+    *Commentarii Mathematici Helvetici* 17, pp. 240–255.
+  - Xiaoye Jiang, Lek-Heng Lim, Yuan Yao, and Yinyu Ye (2011), *"Statistical ranking and
+    combinatorial Hodge theory"*, *Mathematical Programming* 127(1), pp. 203–244.
+  - Jakob Hansen and Robert Ghrist (2019), *"Toward a Spectral Theory of Cellular Sheaves"*,
+    *Journal of Applied and Computational Topology* 3, pp. 315–358 (`arXiv:1808.01513`).
+  - Lek-Heng Lim (2020), *"Hodge Laplacians on Graphs"*, *SIAM Review* 62(3), pp. 685–715.
+- **Behavioral Equivalence & Minimal Deterministic Quotients:**
+  - Edward F. Moore (1956), *"Gedanken-experiments on sequential machines"*, in *Automata
+    Studies*, Princeton University Press, pp. 129–153.
+  - John Myhill (1957) and Anil Nerode (1958) — minimal finite-state congruences; Jan J. M. M.
+    Rutten (2000), *"Universal coalgebra: a theory of systems"*, *Theoretical Computer Science*
+    249(1), pp. 3–80.
+- **Exact Contribution Beyond Prior Art:**
+  - Unifies unconditional slice-to-global lifting laws (including exact principal-plane hyperboloid
+    matching and 4-corner affine curl floors) with a sharp 3-D parabolic-arch counterexample to
+    slice-disconnection lifting, proves exact 2-D behavioral quotient collapse for biased normalized
+    linear readouts under radial-shift generators with ball-certificate descent, and links
+    certified ball-cover overlap nerves to cellular sheaf `H⁰`/`H¹` Hodge floors and rank-bounded
+    restriction-edit survival in one self-contained Lean 4 module.
+
+**Scope & Non-Claims**
+
+- **Part I–II (Slice Lifting & 3-D Arch Converse):** Affine lifting laws hold for arbitrary real
+  vector/topological/inner-product spaces and arbitrary classifiers `D : E → L`; topological lifting
+  (`slice_boundaryAdjacent_lifts_global`, `slice_regionJoined_lifts_global`) holds for any
+  continuous map `ι`. As `slice_disconnection_does_not_lift` proves, observing disconnection on a
+  low-dimensional slice does NOT certify ambient disconnection without an ambient codimension-1
+  separation wall.
+- **Part III–IV (Hyperboloid Algebra & 2-D Behavioral Quotient):** The exact hyperboloid decision
+  law (`score_gt_iff_critThreshold`, `read_gt_iff_critThreshold`) and exact 2-D behavioral collapse
+  (`slice_futureEquivalent_iff_coords`, `slice_behavioral_equiv_2d`) hold strictly in the active
+  biased regime `D > 0`, `eps > 0`, `A > 0`, `0 < |c - b| < A √D` under the orthogonal-invariant
+  slice generator family `x ↦ λ • x + α • e` (`λ > 0`). In the unbiased case `c = b` the readout
+  collapses to a 1-D half-space (`read_gt_bias_iff`), and in the saturated regime `A √D ≤ |c - b|`
+  the decision is globally constant (`abs_read_sub_bias_lt`). Ball-certificate descent requires a
+  perpendicular unit witness `u ⊥ e` (`dim E ≥ 2`) and certifies enclosing Euclidean balls without
+  claiming reachability from a specific upstream neural architecture.
+- **Part V (Cover-Nerve Cellular Sheaf Gluing):** Applies to finite certified ball-cover overlap
+  graphs with finite-dimensional real Euclidean stalks and linear restriction maps; does not
+  formalize nonlinear sheaf morphisms, infinite covers, or higher-degree (`k ≥ 2`) cohomology.
 
 ---
 
