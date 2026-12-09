@@ -1,0 +1,48 @@
+# Nonlinear SwiGLU-LEACE Firewall, Diff Decomposition, and Zero-Ghost Merging
+
+## Problem & Main Results
+
+Linear concept erasure (LEACE) and additive task-vector merging treat neural layers as linear maps, yet `SwiGLU` MLPs and Grouped-Query Attention (`GQA`) interact bilinearly and trilinearly. Why do linear erasure and orthogonal task merging still leak inside a `SwiGLU` block, how do post-training weight diffs decompose without residual, and how can edits be grafted onto a host model with zero cross-task interference?
+
+1. **Exact post-training SwiGLU and GQA diff decompositions.** Expanding the weight difference between base and fine-tuned SwiGLU checkpoints produces an exact 7-channel cubic decomposition (`swiglu_cubic_seven_channel_diff`) and an exact 4-channel nonlinear $\mathrm{silu}$ decomposition with zero truncation residual (`swiglu_nonlinear_four_channel_diff`, `swiglu_forward_instruct_minus_base_exact`). Alongside a calculus-free proof that $\mathrm{silu}$ is globally $2$-Lipschitz (`siluReal_global_two_lipschitz`), GQA value/output and query/key blocks admit exact 3-channel decompositions, 2D RoPE preserves norms, and Softmax probabilities and margins are invariant to constant logit shifts.
+
+2. **Linear erasure failure versus nonlinear SwiGLU-LEACE firewall.** Linear concept erasure fails against quadratic SwiGLU circuits: an antipodal neuron pair evaluates $\mathrm{silu}(\langle v,x\rangle)\langle v,x\rangle + \mathrm{silu}(-\langle v,x\rangle)(-\langle v,x\rangle) = \langle v,x\rangle^2$ identically, leaving zero odd/linear response while leaking quadratically (`linear_erasure_quadratic_swiglu_leakage`). Conversely, projecting input weights $(W_g, W_u) \mapsto (W_g P, W_u P)$ with $P s = 0$ yields all-order nonlinear invariance to $+s$ while preserving the invariant subspace identically (`swiglu_projector_complete_nonlinear_invariance`, `swiglu_projector_preserves_image`). The Hadamard co-activation Gram matrix $(W_g W_g^\top) \circ (W_u W_u^\top)$ is guaranteed positive semidefinite via the Khatri–Rao identity.
+
+3. **Orthogonal linear-merge ghost versus zero-ghost Prune-and-Graft.** Even when two tasks have strictly orthogonal input weights and strictly orthogonal output readouts, linearly merging them on a shared SwiGLU slot generates strictly nonzero cross-task interference (`orthogonal_readouts_nonlinear_merge_ghost_witness`). Partitioning tasks onto pairwise disjoint neuron slots (`S0`, `S1`, `S2`) eliminates cross-task ghosts identically (`prune_and_graft_swiglu_zero_ghost`), isolating base-model drift to the exact norm of the vacated tail slots (`prune_and_graft_base_drift_eq_pruned_tail`).
+
+4. **Constructive antipodal slot-grafting and clean-room micro-net equivalence.** Any rank-$r$ quadratic datasheet compiles into $2r$ antipodal SwiGLU slots (`antipodal_silu_quadratic_datasheet_exact`, `compiled_quadratic_slot_graft_exact`), delivering Softmax-quotient protected-margin and active-flip warranties. Compressing orthogonal energy into a single residual coordinate (`compressedRMSVec`) makes $(r+1)$-width RMSNorm micro-net edits commute identically with ambient $D$-width host grafts (`cleanroom_quadratic_edit_micronet_host_commutes`), paired with BallCover dual-deployment warranties and localized tropical ReLU cone edits.
+
+## How the Proof Works
+
+The antipodal quadratic identity comes from the elementary algebraic identity $\mathrm{silu}(z) - \mathrm{silu}(-z) = z$ (`siluReal_antipodal_sub`): multiplying by $z$ gives $\mathrm{silu}(z) z + \mathrm{silu}(-z)(-z) = z^2$ with all exponentials canceling identically. Setting $F(x) = \mathrm{silu}(x_0) x_0 + \mathrm{silu}(-x_0)(-x_0) = x_0^2$ makes $F(-x) - F(x) = 0$ everywhere while $F(1, 0) = 1 \neq 0$, demonstrating why first-order / odd linear erasure cannot remove quadratic leakage. On the firewall side, because $(W_g P)(x + s) = W_g P x$ and $(W_u P)(x + s) = W_u P x$ whenever $P s = 0$, the exact nonlinear composition $\sum_i W_{d,oi}\,\mathrm{silu}((W_g P x)_i)((W_u P x)_i)$ is invariant to every order.
+
+For micro-net width reduction, decomposing $x = x_\parallel + x_\perp$ with $x_\parallel \in \operatorname{span}(U)$ ($r$-dimensional) and packing $\|x_\perp\|$ into coordinate $r$ preserves $\|x\|^2$ (`compressedRMSVec_sq_sum_eq_norm_sq`), so the `RMSNorm` denominator $\sqrt{\varepsilon + \|x\|^2/D}$ agrees identically between the $(r+1)$-dimensional micro-net and the $D$-dimensional host.
+
+**Two concrete worked witnesses:**
+
+- **Linear erasure fails on antipodal SwiGLU (`linear_erasure_quadratic_swiglu_leakage`):** The two-neuron block $F(x) = \mathrm{silu}(x_0) x_0 + \mathrm{silu}(-x_0)(-x_0)$ collapses identically to $x_0^2$, giving $F(-x) - F(x) = 0$ for every $x \in \mathbb{R}^2$ (zero odd/linear component) while evaluating $F(1, 0) = 1 \neq 0$.
+
+- **Orthogonal readouts still create a linear-merge ghost (`orthogonal_readouts_nonlinear_merge_ghost_witness`):** Let Task 1 have input/output weights $(1, 0)$ and Task 2 have $(0, 1)$, so both input features and output readouts are strictly orthogonal ($\langle d_1, d_2\rangle = 0$). On input $x = (1, 1)$, merging both tasks additively onto one shared SwiGLU slot sums their pre-activations from $1$ to $2$, producing output coordinate $0$ equal to $\mathrm{silu}(2) \cdot 2$ instead of $\mathrm{silu}(1) \cdot 1$ (since $e^{-2} < e^{-1}$ makes $\frac{4}{1+e^{-2}} \neq \frac{1}{1+e^{-1}}$). Placing Task 1 and Task 2 on disjoint slots removes the shared sum completely.
+
+## Prior Art & Exact Scope
+
+**Attribution.** Closed-form linear concept erasure (LEACE) is due to Belrose et al. (*NeurIPS* 2023); task arithmetic and merging interference methods originate in Ilharco et al. (*ICLR* 2023), Yadav et al. (*NeurIPS* 2023, TIES), and Yu et al. (*ICML* 2024, DARE). `SwiGLU` is from Shazeer (2020); `GQA` is from Ainslie et al. (*EMNLP* 2023); `RoPE` is from Su et al. (*Neurocomputing* 2024); the Khatri–Rao Hadamard-Gram identity is due to Khatri & Rao (*Sankhyā* 1968).
+
+**Exact scope.** Disjoint-slot Prune-and-Graft eliminates cross-task interference within the grafted `SwiGLU` layer; base-model drift equals the vacated tail norm, and upstream activation shifts still require null-space projection (`swiglu_projector_complete_nonlinear_invariance`). Single-layer projection does not constrain parallel residual paths bypassing that block. BallCover dual-deployment warranties (`dual_deployment_protected_cover_strictWinner`, `dual_deployment_active_cone_certified_flip`) are conditional on caller-supplied Lipschitz bounds, deployment discrepancies, and cover radii.
+
+## Research Context
+
+Directly motivated by whole-32-layer `Meta-Llama-3.1-8B-Instruct − Meta-Llama-3.1-8B` post-training weight diffing ($224$ matrices, max residual $\le 1.58 \times 10^{-14}$) and zero-interference model merging on `Qwen2.5-1.5B`. Across all 32 layers of `Llama-3.1-8B`, post-training SwiGLU updates obeyed an invariant split ($58.7\%\text{--}61.3\%$ up/down rewrite on base gates, $35.8\%\text{--}38.4\%$ gate re-routing, $0.083\%\text{--}0.123\%$ 3-way emergent circuits), GQA OV edits split $63.4\%\text{--}67.8\%$ $\Delta W_O$ vs. $29.4\%\text{--}33.0\%$ $\Delta W_V$, and Softmax-quotient diffing blindly isolated the chat-turn and tool-calling control axis (`<|start_header_id|>`, `<|eot_id|>`, `<|python_tag|>`). On `Qwen2.5-1.5B` L27, 64-slot Prune-and-Graft merging cut merge ghost from $0.2724$ down to $1.51 \times 10^{-16}$, and all-order SwiGLU-LEACE dropped $\pm 5\sigma$ 8D subspace leakage from $66.5\text{--}69.9$ down to $1.39 \times 10^{-13}\text{--}1.47 \times 10^{-13}$.
+
+## Map to the Lean File
+
+All results are mechanized in [NonlinearLEACEFirewallAndZeroGhostMerging.lean](./NonlinearLEACEFirewallAndZeroGhostMerging.lean) (`0 sorry`, standard Lean axioms only).
+
+| Mathematical claim | Verified Lean declaration(s) |
+|---|---|
+| 7-channel cubic, 4-channel nonlinear SwiGLU diffs & $2$-Lipschitz silu | `swiglu_cubic_seven_channel_diff`, `swiglu_nonlinear_four_channel_diff`, `swiglu_forward_instruct_minus_base_exact`, `siluReal_antipodal_sub`, `siluReal_global_two_lipschitz`, `siluReal_gate_shift_ball_bound` |
+| Antipodal leakage witness, nonlinear SwiGLU-LEACE firewall & Mercer Gram | `antipodal_swiglu_pair_pure_quadratic`, `linear_erasure_quadratic_swiglu_leakage`, `swiglu_projector_complete_nonlinear_invariance`, `swiglu_projector_preserves_image`, `hadamard_coactivation_gram_psd` |
+| Orthogonal merge ghost witness & disjoint-slot zero-ghost merging | `linear_merge_trilinear_ghost_decomposition`, `orthogonal_readouts_nonlinear_merge_ghost_witness`, `disjoint_three_way_finset_sum`, `prune_and_graft_swiglu_zero_ghost`, `prune_and_graft_base_drift_eq_pruned_tail` |
+| GQA 3-channel diffs, RoPE norm & Softmax shift invariance | `gqa_ov_three_channel_diff`, `gqa_kv_group_broadcast_grouping`, `rope2d_norm_invariance`, `gqa_qk_bilinear_three_channel_diff`, `softmax_shift_prob_invariance`, `centered_logits_pythagorean_bias` |
+| Antipodal quadratic slot-graft compiler & Softmax margin warranties | `antipodal_silu_quadratic_datasheet_exact`, `compiled_quadratic_slot_graft_exact`, `patched_softmax_quotient_protected_margin_warranty`, `patched_softmax_quotient_active_flip_warranty` |
+| Micro-net / host RMSNorm round-trip, BallCover & tropical cone edits | `compressedRMSVec_sq_sum_eq_norm_sq`, `standard_rmsnorm_width_reduction_readout_exact`, `cleanroom_quadratic_edit_micronet_host_commutes`, `dual_deployment_protected_cover_strictWinner`, `dual_deployment_active_cone_certified_flip`, `tropical_relu_cone_edit_zero_outside`, `tropical_relu_cone_edit_ge_tau_inside` |

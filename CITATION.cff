@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use or reference these standalone Lean 4 formalizations, please cite this repository. Dual-licensed: Apache-2.0 for Lean code/scripts (LICENSE) and CC-BY-4.0 for Markdown documentation (LICENSE-docs.txt)."
+type: software
+title: "lean4-standalone-proofs: Self-Contained Lean 4 Formalizations for Mechanistic Interpretability, Model Editing, Floating-Point Verification, Discrete Hodge Theory, and Number Theory"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/OperatorPhoenix/lean4-standalone-proofs"
+authors:
+  - alias: "Phoenix"
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - mechanistic-interpretability
+  - model-editing
+  - floating-point
+  - discrete-hodge-theory
+  - sheaf-descent
+  - number-theory
+abstract: >-
+  A library of 88 standalone Lean 4 (v4.32.1, Mathlib) formalizations (228,419 lines,
+  10,520 named theorems/lemmas, 23,658 kernel theorems) spanning
+  mechanistic interpretability, model editing and safety, IEEE-754 floating-point
+  verification, optimization and learning theory, automata and observability,
+  discrete Hodge theory and optimal transport, finite Cech descent and combinatorial
+  topology, cross-field bridges, and a late-stage number theory branch. Every file
+  compiles independently with `import Mathlib` only, 0 sorry, 0 warnings, standard
+  axioms only, and explicit 4-tier prior-art attribution and scope boundaries.
