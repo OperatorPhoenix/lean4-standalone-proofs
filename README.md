@@ -13,7 +13,7 @@ Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for:
 
 Most of mech interp right now is training another probe, tuning another sparse autoencoder, staring at the features that just split in half for no reason, and hoping the shadow on the wall looks vaguely like the thing inside the weights.
 
-Which is fine, whatever. Everybody's been there.
+Which is fine, whatever. Everybody's been there. The time knife, we've all seen it.
 
 It's just funny how much of this stuff turns out to be exact math once you stop squinting at approximations and look at what the weights are actually forced to do.
 
@@ -26,6 +26,10 @@ And every now and then, a tiny linear system that looks totally fine in real num
 Pull on enough loose threads like that and you end up with a whole pile of Lean 4 proofs.
 
 And yeah, I threw in some number theory proofs on a lark because, let's be honest, Levent Alpöge shouldn't get to have *all* the fun.
+
+---
+
+All jokes aside, the serious stuff is below:
 
 ---
 
