@@ -11,15 +11,21 @@ Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for:
 
 ## Why should you care?
 
-Most ML theory papers hand-wave the edge cases, and most formal proof repos bury three interesting lemmas under 40,000 lines of custom framework boilerplate. This repo skips both.
+Most of mech interp right now is training another probe, tuning another sparse autoencoder, staring at the features that just split in half for no reason, and hoping the shadow on the wall looks vaguely like the thing inside the weights.
 
-Pick any file, verify it in 30 seconds, and walk away with a sharp boundary you didn't have five minutes ago:
+Which is fine, whatever. Everybody's been there.
 
-- **Your SwiGLU block hides an exact quadratic form.** In any bias-free Pre-Norm `SwiGLU`/`GeGLU`/`ReGLU` block, adding $B(x) + B(-x)$ cancels the skip connection, the gate nonlinearity, and the RMSNorm square root at once — no probes, no SAEs, no approximation. (And if you assume multi-neuron gated MLPs stay indefinite, a 2-neuron counterexample in the same file sums to $3I_2 \succ 0$.)
-- **Linear concept erasure leaks, and task-vector negation can backfire.** In gated MLPs, linear LEACE leaks through the quadratic term, and flipping a task vector ($\lambda = -1$) can double what you were trying to erase instead of canceling it. Both the failures and the exact fixes are proved here.
-- **Additive attribution has a hard mathematical floor.** Every additive attribution rule — Shapley values included — incurs irreducible $R^2/4$ ($L^2$) and $|R|/4$ ($L^\infty$) error on any 2-face with interaction residue $R$.
-- **Real-number intuition lies about floats.** A linear system with positive real slack can have zero IEEE-754 `binary32` solutions, and a real-invariant logit shift can flip a `bfloat16` argmax.
-- **No black boxes, no missing hypotheses.** Whenever dropping an assumption breaks a theorem, the minimal counterexample is proved right beside it — across 88 files that require zero trust in the author because the Lean kernel checks every line.
+It's just funny how much of this stuff turns out to be exact math once you stop squinting at approximations and look at what the weights are actually forced to do.
+
+Sometimes the ugly nonlinear pieces in a transformer cancel out completely and leave clean algebra sitting right there on the table.
+
+Sometimes negating a task vector to erase a behavior doubles it instead.
+
+And every now and then, a tiny linear system that looks totally fine in real numbers simply refuses to have a floating-point solution.
+
+Pull on enough loose threads like that and you end up with a whole pile of Lean 4 proofs.
+
+And yeah, I threw in some number theory proofs on a lark because, let's be honest, Levent Alpöge shouldn't get to have *all* the fun.
 
 ---
 
