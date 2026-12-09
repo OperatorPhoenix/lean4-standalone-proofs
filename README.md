@@ -11,21 +11,23 @@ Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for:
 
 ## Why should you care?
 
-Most of mech interp right now is training another probe, tuning another sparse autoencoder, staring at the features that just split in half for no reason, and hoping the shadow on the wall looks vaguely like the thing inside the weights.
+Most of mech interp right now is training another probe, tuning another sparse autoencoder, staring at the features that just split in half for no reason like they have a vendetta *to spite you, specifically,* and praying the shadow on the wall of Plato's cave looks vaguely like the thing hiding inside the weights.
 
 Which is fine, whatever. Everybody's been there. The time knife, we've all seen it.
 
-It's just funny how much of this stuff turns out to be exact math once you stop squinting at approximations and look at what the weights are actually forced to do.
+It's funny how much of this stuff turns out to be exact math once you stop squinting at approximations and look at what the weights are actually forced to do.
 
-Sometimes the ugly nonlinear pieces in a transformer cancel out completely and leave clean algebra sitting right there on the table.
+Sometimes the ugly nonlinear pieces in a transformer cancel out completely and leave clean algebra sitting right there on the table, though most of the time it just silently screws your data.
 
-Sometimes negating a task vector to erase a behavior doubles it instead.
+Sometimes negating a task vector to erase a behavior doubles it instead. Flick the switch off, *it should go off, dammit!* Somebody go get the sage, we're doing a cleanse.
 
-And every now and then, a tiny linear system that looks totally fine in real numbers simply refuses to have a floating-point solution.
+Every now and then, a tiny linear system that looks totally fine in real numbers simply refuses to have a floating-point solution because it's feeling feisty.
 
-Pull on enough loose threads like that and you end up with a whole pile of Lean 4 proofs.
+Pull on enough loose threads like that and you end up with a whole pile of Lean 4 proofs among the 2 TB of transcripts, agent instructions, general bloat they saved for god knows what reason and that pile turns into a full day cleanup project for the second time this month. *Ta-daaaa!*
 
-And yeah, I threw in some number theory proofs on a lark because, let's be honest, Levent Alpöge shouldn't get to have *all* the fun.
+(And yeah, I threw in some number theory proofs on a lark because, let's be honest, Levent Alpöge shouldn't get to have *all* the fun.)
+
+So come on 'round, jump on in, shamelessly feed this repo to your agent and watch them spit out yet another twenty-seven pages of proofs you'll nod at knowingly for the eighth turn in a row while frantically Googling unfamiliar terms on your other monitor in a desperate attempt not to embarrass yourself in front of Claude.
 
 ---
 
