@@ -1,6 +1,11 @@
 # lean4-standalone-proofs
 
-Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for mechanistic interpretability, model editing and safety, floating-point verification, training/RL dynamics, and related mathematics (including a late-stage number theory branch).
+Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for: 
+- mechanistic interpretability
+- model editing and safety
+- floating-point verification
+- training/RL dynamics
+- related mathematics (including number theory)
 
 - **Standalone:** every `.lean` file compiles on its own (`import Mathlib` only, zero local imports).
 - **Verified:** `0 sorry`, `0` warnings (`-DwarningAsError=true`), standard axioms only (`Classical.choice`, `Quot.sound`, `propext`).
@@ -10,7 +15,7 @@ Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for mechanistic interpretabili
 
 ---
 
-## Five Proofs You Can Check in Five Minutes
+## Selected Highlights
 
 1. **Pre-Norm SwiGLU / GeGLU antipodal collapse + 2D counterexamples** ([Guide](StandaloneProofs/MechanisticInterpretability/PreNormGLUBilinearParityAndBalancedSignature.md) · [Lean](StandaloneProofs/MechanisticInterpretability/PreNormGLUBilinearParityAndBalancedSignature.lean) · [Cubic Guide](StandaloneProofs/MechanisticInterpretability/GatedMLPCubicTensorAndOvercompleteJennrichRecovery.md))  
    Summing $B(x) + B(-x)$ cancels the skip connection, gate nonlinearity, and RMSNorm square root at once (`prenorm_glu_residual_antipodal_collapse`). Companion counterexamples show two indefinite neurons can sum to $3I_2 \succ 0$, or $6I_2$ with zero cubic tensor.
