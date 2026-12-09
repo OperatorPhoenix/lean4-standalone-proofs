@@ -1,12 +1,12 @@
 # Standalone Automata, Observability & Sequence Dynamics Proofs (`StandaloneProofs/AutomataAndObservability/`)
 
-This directory contains **8 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing coalgebraic bisimulation / Myhill–Nerode minimization, Kalman observability and Hankel realization, state-space model (SSM / LRU) stability and Gated DeltaNet Householder contraction, observability & action-support balls, Chain-of-Thought parity breakthroughs & sharp trajectory TV, finite-state and continuous/nonlinear attention memory widths & temperature probes, sharp Fannes–Audenaert / Zhang Shannon entropy continuity moduli, speculative decoding maximal coupling, and diffusion score-SDE / Tweedie–Euler discretization walls.
+This directory contains **9 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing coalgebraic bisimulation / Myhill–Nerode minimization, Kalman observability and Hankel realization, state-space model (SSM / LRU) stability and Gated DeltaNet Householder contraction, observability & action-support balls, Chain-of-Thought parity breakthroughs & sharp trajectory TV, finite-state and continuous/nonlinear attention memory widths & temperature probes, sharp Fannes–Audenaert / Zhang Shannon entropy continuity moduli, speculative decoding maximal coupling, diffusion score-SDE / Tweedie–Euler discretization walls, and discrete linear dynamics, Schur–Jury stability, ordered-field Bernstein enclosures, and exact piecewise-polynomial knot tests.
 
 > **Scope & Non-Claims:** Every theorem in this directory is proved unconditionally within its declared deterministic/stochastic transition, linear-system, or discrete-time diffusion model (`0 sorry`, `0 admit`, exact axioms `{Classical.choice, Quot.sound, propext}`). Continuous-time Itô stochastic calculus and empirical language-model perplexity benchmarks are outside scope.
 
 ---
 
-## Index of All 8 Standalone Files
+## Index of All 9 Standalone Files
 
 | # | Module | Links | Plain-English Mathematical Summary | Primary Provenance Badge(s) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -18,6 +18,7 @@ This directory contains **8 strictly standalone (`import Mathlib` only) Lean 4 m
 | 6 | `ChainOfThoughtParityAndSharpTrajectoryVariation` | [Guide](./ChainOfThoughtParityAndSharpTrajectoryVariation.md) · [Lean](./ChainOfThoughtParityAndSharpTrajectoryVariation.lean) | Constant-width 1-bit Chain-of-Thought computing $n$-bit parity (breaking the quadratic/bilinear degree wall), 1-bit dyadic bisection exponential decision-cell amplification, exact nonlinear $1 - \prod(1 - \delta_t)$ autoregressive trajectory TV attainment, and Bhattacharyya-vs-Softmax $1/\cosh$ affinity. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
 | 7 | `DeltaNetObservabilityActionSupportAndJointMemory` | [Guide](./DeltaNetObservabilityActionSupportAndJointMemory.md) · [Lean](./DeltaNetObservabilityActionSupportAndJointMemory.lean) | Exact attainable output balls, shortest distinguishing future routes (sharp at every query rank), finite-controller observability, and joint-memory Gram feasibility for native Gated DeltaNet. | `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
 | 8 | `NonlinearAttentionMemoryIntervalsAndTemperatureProbes` | [Guide](./NonlinearAttentionMemoryIntervalsAndTemperatureProbes.md) · [Lean](./NonlinearAttentionMemoryIntervalsAndTemperatureProbes.lean) | Continuous Cantor-set and interval attention memory universality, sharp $H + 1$ stochastic state counts for odd binary-mean horizons, token-count-independent sparse Softmax memory, nonlinear encoder obstructions, temperature-probe complexity, and multichannel Hankel frontiers. | `Exact Sharpening / Boundary Counterexample` + `Mechanization of Known Theorem` |
+| 9 | `DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures` | [Guide](./DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures.md) · [Lean](./DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures.lean) | Noncommutative ordered transition products, variation of constants, lag lifts & Floquet monodromy; Banach-algebra spectral stability ($\|a^n\| \to 0 \iff \rho(a) < 1$), exact degree-2 Schur–Jury criteria, and $2 \times 2$ non-normal transient witness; ordered-field Bernstein convex-hull / ratio enclosures, strict convexification loss, radical-free capacity cones, and exact piecewise-affine, piecewise-quadratic, and signed-hinge knot tests. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
 
 ---
 
@@ -26,7 +27,7 @@ This directory contains **8 strictly standalone (`import Mathlib` only) Lean 4 m
 From the repository root:
 
 ```bash
-# Audit all 8 Automata & Observability modules (full build + axioms + hygiene + headers)
+# Audit all 9 Automata & Observability modules (full build + axioms + hygiene + headers)
 python -B -O scripts/audit.py StandaloneProofs/AutomataAndObservability
 
 # Compile any individual file directly with warnings-as-errors

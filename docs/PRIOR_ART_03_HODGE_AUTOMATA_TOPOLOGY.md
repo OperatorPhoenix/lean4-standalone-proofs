@@ -1,6 +1,6 @@
-# Prior Art & Literature Attribution — Optimization, Automata, Discrete Hodge, Sheaf Descent & Cross-Field Bridges (36 Files)
+# Prior Art & Literature Attribution — Optimization, Automata, Discrete Hodge, Sheaf Descent & Cross-Field Bridges (38 Files)
 
-Public prior-art attribution and scope notes for all 36 standalone Lean 4 modules across `StandaloneProofs/OptimizationAndLearningTheory/` (9 files), `StandaloneProofs/AutomataAndObservability/` (8 files), `StandaloneProofs/DiscreteHodgeAndTransport/` (6 files), `StandaloneProofs/SheafDescentAndTopology/` (7 files), and `StandaloneProofs/CrossFieldBridges/` (6 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
+Public prior-art attribution and scope notes for all 38 standalone Lean 4 modules across `StandaloneProofs/OptimizationAndLearningTheory/` (9 files), `StandaloneProofs/AutomataAndObservability/` (9 files), `StandaloneProofs/DiscreteHodgeAndTransport/` (6 files), `StandaloneProofs/SheafDescentAndTopology/` (7 files), and `StandaloneProofs/CrossFieldBridges/` (7 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
 
 ## Provenance Categories
 
@@ -382,7 +382,7 @@ function-approximation error in DPO, or non-tabular continuous action spaces.
 
 ---
 
-## Automata & Observability (StandaloneProofs/AutomataAndObservability/, 8 files)
+## Automata & Observability (StandaloneProofs/AutomataAndObservability/, 9 files)
 
 ### 1. [AttentionFiniteStateMemoryAndSoftmaxRankWidths](../StandaloneProofs/AutomataAndObservability/AttentionFiniteStateMemoryAndSoftmaxRankWidths.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/AttentionFiniteStateMemoryAndSoftmaxRankWidths.md))
 
@@ -657,7 +657,66 @@ function-approximation error in DPO, or non-tabular continuous action spaces.
   zero-flip clearance certificates conditional on caller-supplied Lipschitz or total-variation
   bounds, without asserting empirical training-run convergence or stochastic generalization.
 
-### 6. [NonlinearAttentionMemoryIntervalsAndTemperatureProbes](../StandaloneProofs/AutomataAndObservability/NonlinearAttentionMemoryIntervalsAndTemperatureProbes.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/NonlinearAttentionMemoryIntervalsAndTemperatureProbes.md))
+### 6. [DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures](../StandaloneProofs/AutomataAndObservability/DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/DiscreteLinearDynamicsSchurJuryAndBernsteinEnclosures.md))
+
+**Topic:** Discrete Linear Dynamics, Schur–Jury Stability, Bernstein Enclosures, and Exact Piecewise-Polynomial Knot Tests
+
+**Prior Art & Attribution**
+
+- **Discrete-Time Spectral Stability & Schur–Jury Criteria**
+  (`Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample`):
+  - Israel Gelfand (1941), *"Normierte Ringe"*, *Matematicheskii Sbornik* 9(51):3–24 — spectral
+    radius formula `ρ(a) = lim ‖a^n‖^(1/n)` underlying `tendsto_norm_pow_iff_spectralRadius_lt_one`.
+  - Issai Schur (1917), *"Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind"*,
+    *Journal für die reine und angewandte Mathematik* 147:205–232, and Eliahu I. Jury (1964),
+    *Theory and Application of the z-Transform Method*, Wiley — exact algebraic necessary and
+    sufficient conditions for all roots of a real polynomial or real `2 × 2` matrix to lie in the
+    open unit disk (`schur_two_iff`, `schur_matrix_two_iff`, `schur_companion_two_iff`).
+  - Gaston Floquet (1883), *"Sur les équations différentielles linéaires à coefficients périodiques"*,
+    *Annales Scientifiques de l'ÉNS* 12:47–88 — discrete periodic monodromy reduction
+    (`periodic_one_lap`).
+  - Lloyd N. Trefethen and Mark Embree (2005), *Spectra and Pseudospectra: The Behavior of
+    Nonnormal Matrices and Operators*, Princeton University Press — non-normal transient growth
+    despite zero spectral radius (`nonnormal_transient`, `nonnormal_transient_schur_stable`).
+- **Ordered-Field Bernstein Enclosures & Exact Rational Bounds**
+  (`Mechanization of Known Theorem` + `Conditional Reduction / Cross-Domain Bridge`):
+  - Sergei N. Bernstein (1912), *"Démonstration du théorème de Weierstrass fondée sur le calcul des
+    probabilités"*, *Communications of the Kharkov Mathematical Society* 13:1–2 — Bernstein basis
+    polynomials, nonnegativity, and partition of unity (`bernstein_eval_nonneg`,
+    `bernstein_eval_sum`).
+  - Rida T. Farouki (2012), *"The Bernstein polynomial basis: A centennial retrospective"*,
+    *Computer Aided Geometric Design* 29(6):379–419 — convex-hull enclosure property of Bernstein
+    coefficients (`bernstein_hull`, `bernstein_hull_Icc`) and rational Bézier/Bernstein ratio bounds
+    (`ratio_lower_bound`, `ratio_upper_bound`).
+- **Piecewise-Polynomial Knot Tests, Signed Hinges, Capacity Cones & Separable Loss**
+  (`Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge`):
+  - Exact radical-free ordered-field formulation of piecewise-affine and piecewise-quadratic knot
+    minimization (`quadratic_piece_min`, `knot_min_attained`, `knot_test`, `knot_min_quadratic`),
+    joint multi-hinge ReLU evaluation on a shared parameter (`hingeSum_knot_test`, `one_hinge_test`),
+    the radical-free quadratic-vs-linear capacity cone equivalence (`cone_iff_forall_rho`,
+    `anchored_mem_Icc`), finite preconnected sign-cover reduction (`finite_cover`), and the strict
+    rational convexification-loss witness (`hull_strict_witness`).
+
+**Scope & Non-Claims**
+
+- **Discrete-Time Linear & Affine Dynamics Scope:** Part I holds over arbitrary rings and modules
+  (with noncommuting transition operators); Part II's `tendsto_norm_pow_iff_spectralRadius_lt_one`
+  requires a complete complex normed algebra with `‖1‖ = 1` (complex Banach algebra), and
+  `schur_two_iff` / `schur_matrix_two_iff` govern real degree-2 polynomials and real `2 × 2`
+  matrices only (higher-degree Jury tables `d ≥ 3` are not claimed here).
+- **Nonlinear Systems Boundary:** Linearized stability criteria (`ρ(A) < 1`, Schur–Jury) certify
+  exact linear/affine recurrences and local Jacobians; they do not by themselves establish global
+  asymptotic stability of nonlinear maps without an additional contraction or Lyapunov argument.
+- **Bernstein & Sign-Cover Scope:** `bernstein_hull` and `bernstein_hull_Icc` assume the polynomial
+  is already expressed in the degree-`n` Bernstein basis over a linearly ordered field `K`; basis
+  conversion complexity and subdivision tightness rates are outside this module. Likewise,
+  `finite_cover` is the logical soundness kernel for a finite exact sign cover; root isolation and
+  cell coverage are explicit hypotheses rather than an extracted numerical root isolator.
+- **One-Parameter Piecewise-Polynomial Scope:** Part IV characterizes exact global extrema on a
+  one-dimensional closed interval `[l, u]` over any linearly ordered field `K` (including `ℚ` with
+  no square roots); multivariable piecewise-quadratic optimization is outside scope.
+
+### 7. [NonlinearAttentionMemoryIntervalsAndTemperatureProbes](../StandaloneProofs/AutomataAndObservability/NonlinearAttentionMemoryIntervalsAndTemperatureProbes.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/NonlinearAttentionMemoryIntervalsAndTemperatureProbes.md))
 
 **Topic:** Nonlinear Attention Memory, Continuous Interval Universality, Temperature Probes, and Multichannel Frontiers
 
@@ -709,7 +768,7 @@ function-approximation error in DPO, or non-tabular continuous action spaces.
   real linear recurrences** approximating the reciprocal kernel `k ↦ 1 / (k + 1)` on finite
   horizons `0 ≤ k ≤ H`; nonlinear or time-varying mechanisms are outside their lower bounds.
 
-### 7. [SharpEntropyContinuityAndSpeculativeDecodingCoupling](../StandaloneProofs/AutomataAndObservability/SharpEntropyContinuityAndSpeculativeDecodingCoupling.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/SharpEntropyContinuityAndSpeculativeDecodingCoupling.md))
+### 8. [SharpEntropyContinuityAndSpeculativeDecodingCoupling](../StandaloneProofs/AutomataAndObservability/SharpEntropyContinuityAndSpeculativeDecodingCoupling.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/SharpEntropyContinuityAndSpeculativeDecodingCoupling.md))
 
 **Topic:** Sharp Shannon Entropy Continuity Moduli, Speculative Decoding Maximal Coupling, Stochastic Coupling-Reset Rollouts, and Blackwell–QIF Response Quotients
 
@@ -782,7 +841,7 @@ function-approximation error in DPO, or non-tabular continuous action spaces.
   finite `T` when `p < 1`, but approaches `1` as `T → ∞` unless per-step drift scales as `o(1/T)` or
   post-divergence contraction `α < 1` applies.
 
-### 8. [StateSpaceModelsDeltaNetHouseholderAndExpressivity](../StandaloneProofs/AutomataAndObservability/StateSpaceModelsDeltaNetHouseholderAndExpressivity.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/StateSpaceModelsDeltaNetHouseholderAndExpressivity.md))
+### 9. [StateSpaceModelsDeltaNetHouseholderAndExpressivity](../StandaloneProofs/AutomataAndObservability/StateSpaceModelsDeltaNetHouseholderAndExpressivity.lean) ([Guide](../StandaloneProofs/AutomataAndObservability/StateSpaceModelsDeltaNetHouseholderAndExpressivity.md))
 
 **Topic:** State-Space Models, Gated DeltaNet Householder Geometry, Kaczmarz ICL & Expressivity Walls
 
@@ -1385,9 +1444,59 @@ margin `η₀ > 0`.
 
 ---
 
-## Cross-Field Bridges (StandaloneProofs/CrossFieldBridges/, 6 files)
+## Cross-Field Bridges (StandaloneProofs/CrossFieldBridges/, 7 files)
 
-### 1. [DiscreteEisenbergNoeLatticeClearingNetworks](../StandaloneProofs/CrossFieldBridges/DiscreteEisenbergNoeLatticeClearingNetworks.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/DiscreteEisenbergNoeLatticeClearingNetworks.md))
+### 1. [BooleanCubeMinimaxParityAndPairwiseObstructions](../StandaloneProofs/CrossFieldBridges/BooleanCubeMinimaxParityAndPairwiseObstructions.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/BooleanCubeMinimaxParityAndPairwiseObstructions.md))
+
+**Topic:** Boolean-Cube Minimax Proper-Order Approximation, Unequal Tolerance Contact & Pairwise Sign-Certificate Obstructions
+
+**Prior Art & Attribution**
+
+- **Provenance Badge:** `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample`.
+- **Verified Literature Citations:**
+  - **Gian-Carlo Rota**, "On the foundations of combinatorial theory I. Theory of Möbius
+    functions," *Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete*
+    2(4):340–368, 1964 (Möbius inversion on the Boolean subset lattice `T.powerset`).
+  - **John C. Harsanyi**, "A simplified bargaining model for the n-person cooperative game,"
+    *International Economic Review* 4(2):194–220, 1963 (coalition dividends as Boolean Möbius
+    transforms of set functions).
+  - **Pafnuty L. Chebyshev** (1854) and **Elliott W. Cheney**, *Introduction to Approximation
+    Theory*, McGraw-Hill, 1966 (uniform minimax `L∞` approximation and alternating-sign
+    equioscillation, specialized here to proper-order Boolean-cube models).
+  - **Marvin Minsky & Seymour Papert**, *Perceptrons: An Introduction to Computational Geometry*,
+    MIT Press, 1969; **Ryan O'Donnell**, *Analysis of Boolean Functions*, Cambridge University
+    Press, 2014 (lower-order / low-degree obstructions to XOR and higher-order Boolean parity).
+- **Exact Contribution Beyond Literature:**
+  - Mechanizes Boolean-cube Möbius inversion, lower-order invariance, and exact minimax uniform
+    proper-order approximation (`optimal_fit_error`, `least_proper_error`) directly over arbitrary
+    finite sets `T : Finset I`.
+  - Sharpens uniform minimax to arbitrary nonnegative per-corner tolerances `w : Finset I → ℝ`,
+    proving exact necessary-and-sufficient feasibility (`proper_contact_iff`) and the exact
+    minimum tolerance-inflation factor (`least_contact_inflation`), with `1` attained identically
+    for self-magnitude weights on strictly alternating parity tables
+    (`alternating_contact_inflation_eq_one`).
+  - Connects finite-difference cancellation directly to additive (`2 × 2`), pairwise (`2 × 2 × 2`),
+    arbitrary-dimension (`2^|T|`) lower-order sign-certificate obstructions and affine-segment
+    uniform-radius sign preservation/refusal, paired with sharp boundary attainment witnesses.
+
+**Scope & Non-Claims**
+
+- Pure theoretical / algebraic result on finite Boolean faces `T.powerset` and real-valued tables
+  `g : Finset I → ℝ` (no empirical model checkpoint run).
+- `least_proper_error`, `proper_contact_iff`, and `least_contact_inflation` characterize
+  approximation by proper-subset models `properFit c T` on the complete face `T.powerset`
+  (omitting only the top coalition `T`). Approximation on incomplete sub-cubes with missing corners
+  or simultaneous omission of multiple lower-order coalitions of size `< |T|` is outside this
+  single-constraint characterization.
+- `checkerboard_no_additive_certificate`, `parity_cube_no_pairwise_certificate`, and
+  `alternating_sign_no_proper_certificate` rule out additive, pairwise-sum, and general
+  proper-order sign certificates on complete `2 × 2`, `2 × 2 × 2`, and `2^|T|` alternating-sign
+  faces; they do not restrict nonlinear compositions, multi-layer networks, or adaptive query trees.
+- `segment_certificate_keeps_sign` and `segment_refuses_pair` apply to affine centers
+  `(1 - t) * a + t * b` with a uniform sound error radius `r` on `[0, 1]`, not to non-affine
+  surrogate centers or non-uniform radii.
+
+### 2. [DiscreteEisenbergNoeLatticeClearingNetworks](../StandaloneProofs/CrossFieldBridges/DiscreteEisenbergNoeLatticeClearingNetworks.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/DiscreteEisenbergNoeLatticeClearingNetworks.md))
 
 **Topic:** Discrete-Cent Galois Lattice Transfer for Eisenberg–Noe Clearing Networks
 
@@ -1406,7 +1515,7 @@ Applies to the standard static Eisenberg–Noe proportional-repayment clearing o
 column-substochastic relative liability matrix `Π`. Does not model bankruptcy costs
 (Rogers–Veraart extensions), fire sales, cross-holdings, or multi-period dynamic liquidity cascades.
 
-### 2. [EventownDisjunctiveCapCoversAndBooleanFourierWalls](../StandaloneProofs/CrossFieldBridges/EventownDisjunctiveCapCoversAndBooleanFourierWalls.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/EventownDisjunctiveCapCoversAndBooleanFourierWalls.md))
+### 3. [EventownDisjunctiveCapCoversAndBooleanFourierWalls](../StandaloneProofs/CrossFieldBridges/EventownDisjunctiveCapCoversAndBooleanFourierWalls.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/EventownDisjunctiveCapCoversAndBooleanFourierWalls.md))
 
 **Topic:** Berlekamp–Graver Eventown, Disjunctive Monotone Cap Covers & Minsky–Papert Walsh–Fourier Walls
 
@@ -1449,7 +1558,7 @@ column-substochastic relative liability matrix `Π`. Does not model bankruptcy c
   threshold-gate wall for `PARITY_n` on `{0, 1}^n` without weight bounds; it does not assert
   lower bounds for multi-layer circuits or autoregressive chain-of-thought architectures.
 
-### 3. [InstitutionalSheafBeliefGluingAndGovernanceAlgebra](../StandaloneProofs/CrossFieldBridges/InstitutionalSheafBeliefGluingAndGovernanceAlgebra.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/InstitutionalSheafBeliefGluingAndGovernanceAlgebra.md))
+### 4. [InstitutionalSheafBeliefGluingAndGovernanceAlgebra](../StandaloneProofs/CrossFieldBridges/InstitutionalSheafBeliefGluingAndGovernanceAlgebra.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/InstitutionalSheafBeliefGluingAndGovernanceAlgebra.md))
 
 **Topic:** Institutional Cellular-Sheaf Belief Gluing, Governance Algebra & Finite Exchangeability / Marginal Repair
 
@@ -1477,7 +1586,7 @@ quorum/dissent/silence/vacancy soundness axioms (not arbitrary nonlinear or mult
 voting rules). Finite exchangeability and marginal repair apply to exact finite probability tables
 over finite alphabets and do not formalize infinite-sequence de Finetti measure theory.
 
-### 4. [LawvereFixedPointAndPerformativeEquilibriumLimits](../StandaloneProofs/CrossFieldBridges/LawvereFixedPointAndPerformativeEquilibriumLimits.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/LawvereFixedPointAndPerformativeEquilibriumLimits.md))
+### 5. [LawvereFixedPointAndPerformativeEquilibriumLimits](../StandaloneProofs/CrossFieldBridges/LawvereFixedPointAndPerformativeEquilibriumLimits.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/LawvereFixedPointAndPerformativeEquilibriumLimits.md))
 
 **Topic:** Lawvere Fixed-Point Diagonal Blindspots & Reflexive Performative Equilibrium Limits
 
@@ -1501,7 +1610,7 @@ Section 2 formalizes deterministic 1D real iterated maps `p_{t+1} = F(p_t)` (Ban
 and smooth cubic pitchfork witness); does not model high-dimensional stochastic performative
 gradient descent or non-stationary data drift.
 
-### 5. [POMDPQuantitativeOpacityAndMobileSensorCorridors](../StandaloneProofs/CrossFieldBridges/POMDPQuantitativeOpacityAndMobileSensorCorridors.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/POMDPQuantitativeOpacityAndMobileSensorCorridors.md))
+### 6. [POMDPQuantitativeOpacityAndMobileSensorCorridors](../StandaloneProofs/CrossFieldBridges/POMDPQuantitativeOpacityAndMobileSensorCorridors.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/POMDPQuantitativeOpacityAndMobileSensorCorridors.md))
 
 **Topic:** POMDP Quantitative Opacity, Hardware Leakage Contracts & Mobile Sensor Coverage Corridors
 
@@ -1541,7 +1650,7 @@ gradient descent or non-stationary data drift.
   configuration and its temporal persistence corridor; does not prove convergence or completeness of
   any specific repair optimization algorithm (e.g., Laplacian gradient descent).
 
-### 6. [StrassenTensorComplexityAndEuclideanAsymptoticSpectrum](../StandaloneProofs/CrossFieldBridges/StrassenTensorComplexityAndEuclideanAsymptoticSpectrum.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/StrassenTensorComplexityAndEuclideanAsymptoticSpectrum.md))
+### 7. [StrassenTensorComplexityAndEuclideanAsymptoticSpectrum](../StandaloneProofs/CrossFieldBridges/StrassenTensorComplexityAndEuclideanAsymptoticSpectrum.lean) ([Guide](../StandaloneProofs/CrossFieldBridges/StrassenTensorComplexityAndEuclideanAsymptoticSpectrum.md))
 
 **Topic:** Strassen Tensor Complexity, Border-Rank Orbit Gap & Euclidean Asymptotic Spectrum
 

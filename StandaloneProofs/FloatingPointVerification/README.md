@@ -1,6 +1,6 @@
 # Standalone Floating-Point Verification & Lattice Proofs (`StandaloneProofs/FloatingPointVerification/`)
 
-This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing exact IEEE-754 `binary32` signed-rank embeddings, floor-rank Galois connections, Miné octagon closure, Pareto monotone lattice synthesis, Higham summation cancellation sharpness, hardware reduction-tree invariance, `bfloat16` zero-ghost serialization and gauge-breaking argmax reversal, mixed-precision CEGAR certified runtimes, SmoothQuant / $E_8$ quantization geometry, and Gauss–Radau / Cauchy memory frontiers.
+This directory contains **8 strictly standalone (`import Mathlib` only) Lean 4 modules** formalizing exact IEEE-754 `binary32` signed-rank embeddings, floor-rank Galois connections, Miné octagon closure, Pareto monotone lattice synthesis, Higham summation cancellation sharpness, hardware reduction-tree invariance, `bfloat16` zero-ghost serialization and gauge-breaking argmax reversal, mixed-precision CEGAR certified runtimes, SmoothQuant / $E_8$ quantization geometry, Gauss–Radau / Cauchy memory frontiers, and complex-quadratic (`Quadro`) boundary dynamics, parity depth walls, certified noise balls, and `Q16.16` rounding soundness.
 
 > **Scope & Non-Claims:** Every theorem in this directory is proved unconditionally **within its stated floating-point or lattice model** (`0 sorry`, `0 admit`, exact axioms `{Classical.choice, Quot.sound, propext}`). In particular:
 > - `IEEE754Binary32RankAndMonotoneAbstractDomain` and `Binary32OctagonGaloisAndMonotoneLatticeSynthesis` merge `+0.0` and `-0.0` at rank `0`, extend `b32Val` linearly beyond `±maxFiniteRank` (with explicit finite-word predicates restricting to normal/subnormal IEEE-754 words), and model unary monotone / two-variable octagon constraints with exact real transfer functions rather than arbitrary general two-variable floating-point rounding.
@@ -9,7 +9,7 @@ This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 m
 
 ---
 
-## Index of All 7 Standalone Files
+## Index of All 8 Standalone Files
 
 | # | Module | Links | Plain-English Mathematical Summary | Primary Provenance Badge(s) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -20,6 +20,7 @@ This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 m
 | 5 | `MultiStageBinary32CompositionAndBF16ZeroGhost` | [Guide](./MultiStageBinary32CompositionAndBF16ZeroGhost.md) · [Lean](./MultiStageBinary32CompositionAndBF16ZeroGhost.lean) | Multi-stage finite-precision `binary32` fiber composition warranties, exact `bfloat16` (`q(0) = 0`) zero-ghost serialization preservation for disjoint rank-$r$ weight grafts, and ideal-vs-native `binary32` chart-nerve stability and fracture bounds. | `Conditional Reduction / Cross-Domain Bridge` + `Exact Sharpening / Boundary Counterexample` |
 | 6 | `QuadratureMemoryFrontiersAndCauchyCertificates` | [Guide](./QuadratureMemoryFrontiersAndCauchyCertificates.md) · [Lean](./QuadratureMemoryFrontiersAndCauchyCertificates.lean) | Exact Cauchy-matrix inverse row certificates, Gauss–Radau / Christoffel quadrature stability frontiers, sharp Hilbert-matrix conditioning memory radii, and joint horizon–precision reciprocal memory frontiers. | `Mechanization of Known Theorem` + `Exact Sharpening / Boundary Counterexample` |
 | 7 | `GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime` | [Guide](./GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.md) · [Lean](./GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.lean) | Exact `bfloat16` gauge-breaking argmax reversal witnesses under real-invariant logit shifts, group-wise vs. global outlier quantization separation, mixed-precision depth assignment, runtime-observable 3-tier certified dispatch, and $G$-equivariant CEGAR semiconjugacy refinement. | `Exact Sharpening / Boundary Counterexample` + `Conditional Reduction / Cross-Domain Bridge` |
+| 8 | `ComplexQuadraticBoundaryDynamicsParityAndRounding` | [Guide](./ComplexQuadraticBoundaryDynamicsParityAndRounding.md) · [Lean](./ComplexQuadraticBoundaryDynamicsParityAndRounding.lean) | Real-root unateness proving universal $H \le 2$ XOR/XNOR impossibility for axis-aligned `Quadro` complex-quadratic dynamics and sharp $H = 3$ separation, Mandelbrot escape-radius & Minsky–Papert $H \ge \lceil \log_2 n \rceil$ parity depth wall, certified continuous noise-ball stability vs. zero-margin discontinuity, and exact `Q16.16` (`Int.ediv`) rounding soundness with an explicit decision-flip witness at $1 + 2^{-16}i$. | `Exact Sharpening / Boundary Counterexample` + `Mechanization of Known Theorem` + `Conditional Reduction / Cross-Domain Bridge` |
 
 ---
 
@@ -28,7 +29,7 @@ This directory contains **7 strictly standalone (`import Mathlib` only) Lean 4 m
 From the repository root:
 
 ```bash
-# Audit all 7 Floating-Point Verification modules (full build + axioms + hygiene + headers)
+# Audit all 8 Floating-Point Verification modules (full build + axioms + hygiene + headers)
 python -B -O scripts/audit.py StandaloneProofs/FloatingPointVerification
 
 # Compile any individual file directly with warnings-as-errors

@@ -1,6 +1,6 @@
-# Prior Art & Literature Attribution — Mechanistic Interpretability, Model Editing & Floating-Point Verification (38 Files)
+# Prior Art & Literature Attribution — Mechanistic Interpretability, Model Editing & Floating-Point Verification (39 Files)
 
-Public prior-art attribution and scope notes for all 38 standalone Lean 4 modules across `StandaloneProofs/MechanisticInterpretability/` (21 files), `StandaloneProofs/ModelEditingAndSafety/` (10 files), and `StandaloneProofs/FloatingPointVerification/` (7 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
+Public prior-art attribution and scope notes for all 39 standalone Lean 4 modules across `StandaloneProofs/MechanisticInterpretability/` (21 files), `StandaloneProofs/ModelEditingAndSafety/` (10 files), and `StandaloneProofs/FloatingPointVerification/` (8 files). See also [REFERENCES.bib](../REFERENCES.bib) and [THEOREM_INDEX.md](./THEOREM_INDEX.md).
 
 ## Provenance Categories
 
@@ -1565,7 +1565,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
 
 ---
 
-## Floating-Point Verification (StandaloneProofs/FloatingPointVerification/, 7 files)
+## Floating-Point Verification (StandaloneProofs/FloatingPointVerification/, 8 files)
 
 ### 1. [Binary32OctagonGaloisAndMonotoneLatticeSynthesis](../StandaloneProofs/FloatingPointVerification/Binary32OctagonGaloisAndMonotoneLatticeSynthesis.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/Binary32OctagonGaloisAndMonotoneLatticeSynthesis.md))
 
@@ -1608,7 +1608,64 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   `HeadAtMaximum` collision-cutoff premise and grid-separation hypothesis `cutoff < 2^g`; it does
   not rule out probability collisions among strictly suboptimal scores.
 
-### 2. [GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime](../StandaloneProofs/FloatingPointVerification/GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.md))
+### 2. [ComplexQuadraticBoundaryDynamicsParityAndRounding](../StandaloneProofs/FloatingPointVerification/ComplexQuadraticBoundaryDynamicsParityAndRounding.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/ComplexQuadraticBoundaryDynamicsParityAndRounding.md))
+
+**Topic:** Complex Quadratic Boundary Dynamics: Real-Root Unateness, Parity Depth Walls, Certified Noise Balls & `Q16.16` Rounding Soundness
+
+**Prior Art & Attribution**
+
+- **Provenance Badge:** `New Result / Generalization` (Part I universal real-rooted unateness and
+  $H \le 2$ `Quadro` impossibility + sharp $H = 3$ separation) + `Mechanization of Known Theorem`
+  (Part II Mandelbrot escape radius & Minsky–Papert Walsh–Fourier parity wall) +
+  `Exact Sharpening / Boundary Counterexample` (Parts III–IV certified perturbation/rounding balls
+  and exact `Q16.16` rounding-flip witness) + `Conditional Reduction / Cross-Domain Bridge`
+  (iterated complex squaring degree-$2^H$ reduction to Minsky–Papert parity depth
+  $H \ge \lceil \log_2 n \rceil$).
+- **Verified Literature Citations:**
+  - **Marvin Minsky & Seymour Papert**, *Perceptrons: An Introduction to Computational Geometry*,
+    MIT Press, 1969 (linear-threshold XOR impossibility and polynomial threshold-degree lower
+    bound for $n$-bit parity).
+  - **Benoit B. Mandelbrot**, "Fractal aspects of the iteration of $z \mapsto \lambda z(1 - z)$
+    for complex $\lambda$ and $z$," *Annals of the New York Academy of Sciences* 357(1):249–259,
+    1980; **Adrien Douady & John H. Hubbard**, *Étude dynamique des polynômes complexes I–II*,
+    Publications Mathématiques d'Orsay, 1984–1985 (complex quadratic escape-radius criterion
+    $R = 2$, boundedness inside the disk $\|c\| \le 1/4$, and escape-time lemniscates).
+  - **Noam Nisan & Mario Szegedy**, "On the degree of Boolean functions as real polynomials,"
+    *Computational Complexity* 4(4):301–313, 1994; **Ryan O'Donnell**, *Analysis of Boolean
+    Functions*, Cambridge University Press, 2014 (Walsh–Fourier orthogonality and polynomial
+    threshold degree on Boolean cubes).
+  - **Nicholas J. Higham**, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, 2002
+    (forward rounding-error envelopes and perturbation sensitivity of iterated arithmetic).
+  - **Dağlı, Dağlı & Dağlı**, `arXiv:2612.10752` (2026) and `arXiv:2609.33066` (2026) (the
+    axis-aligned `Quadro` complex-quadratic boundary neuron, exact dyadic $\mathbb{Q}[i]$
+    escape-time verification at $H = 7, R = 2$, and the `Q16.16` `Int.ediv`-based fixed-point
+    escape kernel).
+
+**Scope & Non-Claims**
+
+- **Sharpening of Remark 1 (`arXiv:2612.10752`):** Remark 1 notes that $z_2 = c^2 + c$ introduces
+  bivariate cross-terms and quadratic curvature; `quadro_H1_H2_xor_impossible` and
+  `quadro_H1_H2_xnor_impossible` establish that under the axis-aligned `Quadro` aperture
+  $c_\Theta(x_1, x_2) = (c_x + s x_1) + i(c_y + s x_2)$, real-rootedness of $P_1(c) = c$ and
+  $P_2(c) = c(c+1)$ still forces any monotone or antitone readout of $(\|z_1\|^2, \|z_2\|^2)$ to be
+  unate in $x_2$, so XOR/XNOR separation on `Quadro` begins strictly at $H = 3$ (proven sharp by
+  `quadro_H3_xor_separation_witness`). This does **not** contradict non-axis-aligned complex
+  embeddings (e.g., $c(x_1, x_2) = x_1 + x_2$, where $\|z_1\|^2 = (x_1 + x_2)^2$ already separates
+  XOR at $H = 1$).
+- **Single-Threshold vs. Sequential Conjunction in Part II:** `complex_quad_parity_H_ge_clog2`
+  applies to a single escape-level polynomial threshold test $\|P_H(c(\mathbf{x}))\|^2 \le R$ (or
+  strict/reversed variants). A sequential conjunction $\bigwedge_{k=1}^H (\|P_k\|^2 \le R_k)$ is an
+  intersection of $H$ polynomial threshold functions rather than a single polynomial threshold
+  function; Part II does not claim a degree wall for arbitrary multi-step intersections beyond
+  the $H \le 2$ `Quadro` case proved in Part I.
+- **Fixed-Point Arithmetic Model in Part IV:** `q16Step` and `q16NormSq` model mathematical
+  unbounded-integer `Q16.16` arithmetic using `Int.ediv · 65536` (matching floor-division / EVM
+  `SAR` semantics) without wrapping overflow; bit-width overflow safety (e.g., `int64` or `int256`
+  bounds) and full EVM bytecode equivalence are outside this module's scope.
+- **No Empirical Claims:** All theorems are purely mathematical and kernel-verified; no empirical
+  noise benchmarks, training procedures, or hardware runtime measurements are claimed here.
+
+### 3. [GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime](../StandaloneProofs/FloatingPointVerification/GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/GaugeBreakingQuantizationReversalAndMixedPrecisionRuntime.md))
 
 **Topic:** Gauge-Breaking Quantization Reversal, Mixed-Precision Certification & Equivariant CEGAR Runtime
 
@@ -1653,7 +1710,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   finite query universe `U`; continuous open-domain query streams require explicit ball-cover
   compactness arguments outside this combinatorial bound.
 
-### 3. [HighamFloatCancellationAndReductionTreeInvariance](../StandaloneProofs/FloatingPointVerification/HighamFloatCancellationAndReductionTreeInvariance.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/HighamFloatCancellationAndReductionTreeInvariance.md))
+### 4. [HighamFloatCancellationAndReductionTreeInvariance](../StandaloneProofs/FloatingPointVerification/HighamFloatCancellationAndReductionTreeInvariance.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/HighamFloatCancellationAndReductionTreeInvariance.md))
 
 **Topic:** Higham Floating-Point Cancellation-Flip Sharpness, Reduction-Tree Invariance & Bit-Exact Error-Free Summation
 
@@ -1705,7 +1762,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
 - `flTree_rump_bound` proves the Lange–Rump bound for arbitrary integer-tick leaves and attains
   equality at `n = 2` (`flTree_rump_bound_attained`); sharpness for `n ≥ 3` leaves is not claimed.
 
-### 4. [IEEE754Binary32RankAndMonotoneAbstractDomain](../StandaloneProofs/FloatingPointVerification/IEEE754Binary32RankAndMonotoneAbstractDomain.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/IEEE754Binary32RankAndMonotoneAbstractDomain.md))
+### 5. [IEEE754Binary32RankAndMonotoneAbstractDomain](../StandaloneProofs/FloatingPointVerification/IEEE754Binary32RankAndMonotoneAbstractDomain.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/IEEE754Binary32RankAndMonotoneAbstractDomain.md))
 
 **Topic:** IEEE-754 `binary32` Signed-Rank Embedding, Multi-Format Tick Rounding, and Zero-Imprecision Monotone Abstract Domain
 
@@ -1752,7 +1809,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   `no_unary_edge_list_expresses_b32_sum` explicitly proves 3-variable additive coupling requires
   `n`-ary monotone operators (discharged by the chaotic-worklist clearing theorems).
 
-### 5. [MultiStageBinary32CompositionAndBF16ZeroGhost](../StandaloneProofs/FloatingPointVerification/MultiStageBinary32CompositionAndBF16ZeroGhost.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/MultiStageBinary32CompositionAndBF16ZeroGhost.md))
+### 6. [MultiStageBinary32CompositionAndBF16ZeroGhost](../StandaloneProofs/FloatingPointVerification/MultiStageBinary32CompositionAndBF16ZeroGhost.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/MultiStageBinary32CompositionAndBF16ZeroGhost.md))
 
 **Topic:** Multi-Stage Binary32 Fiber Composition, BF16 Zero-Ghost Serialization & Chart-Nerve Stability
 
@@ -1804,7 +1861,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   disjoint slot allocation and do not certify upstream representation invariance across arbitrary
   out-of-cone inputs.
 
-### 6. [QuadratureMemoryFrontiersAndCauchyCertificates](../StandaloneProofs/FloatingPointVerification/QuadratureMemoryFrontiersAndCauchyCertificates.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/QuadratureMemoryFrontiersAndCauchyCertificates.md))
+### 7. [QuadratureMemoryFrontiersAndCauchyCertificates](../StandaloneProofs/FloatingPointVerification/QuadratureMemoryFrontiersAndCauchyCertificates.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/QuadratureMemoryFrontiersAndCauchyCertificates.md))
 
 **Topic:** Gauss–Radau Quadrature, Cauchy Inverse Row Certificates & Joint Horizon–Precision Memory Frontiers
 
@@ -1849,7 +1906,7 @@ admissible write classes, without claiming stochastic Markov-chain approximation
   (`det_ne_of_row_budgets`, `det_ne_zero_of_inverse_budget`) and apply to linear finite-rank
   state recurrences (not nonlinear adaptive memory mechanisms).
 
-### 7. [QuantizationLatticeSmoothQuantAndE8Parity](../StandaloneProofs/FloatingPointVerification/QuantizationLatticeSmoothQuantAndE8Parity.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/QuantizationLatticeSmoothQuantAndE8Parity.md))
+### 8. [QuantizationLatticeSmoothQuantAndE8Parity](../StandaloneProofs/FloatingPointVerification/QuantizationLatticeSmoothQuantAndE8Parity.lean) ([Guide](../StandaloneProofs/FloatingPointVerification/QuantizationLatticeSmoothQuantAndE8Parity.md))
 
 **Topic:** Quantization Lattice Geometry, SmoothQuant Minimax, Equilibration & Algebraic E₈ Parity
 
