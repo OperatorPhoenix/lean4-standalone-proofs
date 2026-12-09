@@ -7,6 +7,7 @@ Self-contained Lean 4 (`v4.32.1`, Mathlib) proofs for:
 - training/RL dynamics
 - related mathematics (including number theory)
 
+---
 
 - **Standalone:** every `.lean` file compiles on its own (`import Mathlib` only, zero local imports).
 - **Verified:** `0 sorry`, `0` warnings (`-DwarningAsError=true`), standard axioms only (`Classical.choice`, `Quot.sound`, `propext`).
